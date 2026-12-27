@@ -1165,6 +1165,12 @@ summary::-webkit-details-marker { display: none; }
   font-weight: 400;
   font-size: 0.78rem;
 }
+.profile-fold-sum { gap: 8px; }
+.profile-fold-sum > span:first-child { margin-right: auto; }
+.profile-fold-sum::after { content: ""; width: 7px; height: 7px; flex-shrink: 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.profile-fold[open] > .profile-fold-sum::after { transform: rotate(225deg); }
+.att-status.excused, .cal-mark.absent.excused { color: #a98bfa; }
+.item.att-excused { box-shadow: inset 3px 0 0 #a98bfa; }
 .profile-fold-body {
   margin-top: 12px;
 }
@@ -1847,7 +1853,7 @@ nav#tabs button.hinted { background: var(--acc-soft); color: var(--acc); }
 .mu-plus { position: absolute; top: -7px; right: -5px; z-index: 2; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--acc-btn); color: var(--on-acc); border: 2px solid var(--surface); font-size: 1rem; font-weight: 700; line-height: 1; animation: fadeIn 0.15s ease; }
 #muCal .day { position: relative; overflow: visible; }
 #muCal .day.free:has(.mu-plus) { opacity: 1; }
-#muFold .makeup-list { margin-top: 4px; }
+#muFold .makeup-list, #muDoneFold .makeup-list { margin-top: 4px; }
 .color-filter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
 .color-chip { height: 40px; display: grid; place-items: center; padding: 0; font-weight: 600; font-size: 0.85rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
 .color-chip i { width: 18px; height: 18px; border-radius: 50%; }
@@ -2020,6 +2026,7 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
         <span><i class="cal-mark lect"></i>лекция</span>
         <span><span class="note-swatches"><i class="cal-mark note c-coral"></i><i class="cal-mark note c-mint"></i><i class="cal-mark note c-violet"></i></span>заметка</span>
         <span><i class="cal-mark absent"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l6 6M8 2L2 8"/></svg></i>пропуск</span>
+        <span><i class="cal-mark absent excused"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l6 6M8 2L2 8"/></svg></i>уваж.</span>
         <span><i class="cal-mark makeup"></i>отработка</span>
         <span><i class="cal-mark makeup done"></i>выполнена</span>
       </div>
@@ -2038,6 +2045,9 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
 
   <!-- 4: Отработки -->
   <section class="panel" id="makeupsPanel">
+    <details class="profile-fold" id="muFold" open><summary class="profile-fold-sum"><span>Открытые отработки</span><span class="meta" id="muFoldMeta"></span></summary><div class="profile-fold-body"><div id="muList"></div></div></details>
+    <details class="profile-fold" id="muDoneFold"><summary class="profile-fold-sum"><span>Закрытые отработки</span><span class="meta" id="muDoneMeta"></span></summary><div class="profile-fold-body"><div id="muDoneList"></div></div></details>
+    <details class="profile-fold" id="muCalFold"><summary class="profile-fold-sum"><span>Календарь и расписание</span></summary><div class="profile-fold-body">
     <div class="bar">
       <h2 id="muMonth"></h2>
       <button id="muPrev" aria-label="Предыдущий месяц">‹</button>
@@ -2051,19 +2061,23 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
         <span><i class="cal-mark lect"></i>лекция</span>
         <span><span class="note-swatches"><i class="cal-mark note c-coral"></i><i class="cal-mark note c-mint"></i><i class="cal-mark note c-violet"></i></span>заметка</span>
         <span><i class="cal-mark absent"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l6 6M8 2L2 8"/></svg></i>пропуск</span>
+        <span><i class="cal-mark absent excused"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l6 6M8 2L2 8"/></svg></i>уваж.</span>
         <span><i class="cal-mark makeup"></i>отработка</span>
         <span><i class="cal-mark makeup done"></i>выполнена</span>
       </div>
     </div>
     <div id="muDetail"></div>
-    <details class="profile-fold" id="muFold">
-      <summary class="profile-fold-sum"><span>Все отработки</span><span class="meta" id="muFoldMeta"></span></summary>
-      <div class="profile-fold-body"><div id="muList"></div></div>
-    </details>
+    </div></details>
   </section>
 
   <!-- 5: Профиль -->
   <section class="panel" id="profile">
+    <div class="card" id="ringBody"></div>
+    <div class="stat-head"><h2>Общая статистика</h2></div>
+    <p class="meta" id="profileStatHint" style="margin:-4px 0 10px">Нажми на плашку, чтобы открыть детали</p>
+    <div id="profileSummary"></div>
+    <div id="profileStatDetail" hidden></div>
+    
     <details class="profile-fold" id="personalFold">
       <summary class="profile-fold-sum"><span>Персональные данные</span></summary>
       <div class="profile-fold-body"><div class="name-field-card">
@@ -2075,14 +2089,9 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
       <div class="gender-row" role="group" aria-label="Пол"><button type="button" class="gender-btn" data-gender="m" aria-pressed="false"><svg class="face" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="21" r="9"/><path d="M15 19c0-7 4-10 9-10s10 3 9 10c-4 0-9-1-12-5-1 3-3 5-6 5zM9 43c1-8 7-11 15-11s14 3 15 11M20 32.500l4 4 4-4"/></svg><span>Мужской</span></button><button type="button" class="gender-btn" data-gender="f" aria-pressed="false"><svg class="face" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="21" r="9"/><path d="M15 19c5 0 10-2 12-6 1 3 3 5 6 6M14 31c-2-3-2-7-2-12C12 11 17 7 24 7s12 4 12 12c0 5 0 9-2 12M9 43c1-8 7-11 15-11s14 3 15 11"/></svg><span>Женский</span></button></div>
     </div></div>
     </details>
-    <div class="stat-head"><h2>Общая статистика</h2><button type="button" id="ringBtn" aria-label="Показать кольцевую инфографику" title="Инфографика"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-width="4" stroke-dasharray="33 5 8 4"/></svg></button></div>
-    <p class="meta" id="profileStatHint" style="margin:-4px 0 10px">Нажми на плашку, чтобы открыть детали</p>
-    <div id="profileSummary"></div>
-    <div id="profileStatDetail" hidden></div>
-    
     <details class="profile-fold" id="dataFold">
       <summary class="profile-fold-sum">
-        <span>Экспорт / Импорт данных</span>
+        <span>Данные</span>
         <span class="meta" id="dataFoldMeta">локальное хранение</span>
       </summary>
       <div class="profile-fold-body" id="profileData"></div>
@@ -2252,12 +2261,7 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
   <p id="muSuggestText"></p>
   <div><button type="button" class="btn-primary" id="muSuggestOk">Назначить</button><button type="button" id="muSuggestNo">Не сейчас</button></div>
 </div>
-<div class="modal-backdrop" id="ringModal" role="dialog" aria-modal="true" aria-label="Инфографика посещаемости">
-  <div class="modal">
-    <div class="modal-head"><h3>Инфографика</h3><button type="button" id="ringClose" aria-label="Закрыть">✕</button></div>
-    <div id="ringBody"></div>
-  </div>
-</div>
+
 <button type="button" id="noteFab" class="fab" aria-label="Новая заметка" title="Новая заметка" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <button type="button" id="muFab" class="fab" aria-label="Назначить отработку" title="Назначить отработку" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <button type="button" class="fab" id="gradeFab" aria-label="Добавить оценку" title="Добавить оценку" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -2301,7 +2305,7 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
       </button>
       <button type="button" class="more-sheet-item" data-more-tab="subjects">
         <span class="msi-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg></span>
-        <span>Предметы<span class="msi-sub">прогресс по курсу</span></span>
+        <span>Предметы<span class="msi-sub">данные о предметах, преподавателях, отработках</span></span>
       </button>
       <a class="more-sheet-item" href="https://t.me/+YB7Htk8LHYgzOWIy" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
         <span class="msi-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg></span>
@@ -2504,10 +2508,11 @@ function setAttendance(key, status, btnEl) {
 
   const card = btnEl ? btnEl.closest('.item') : null;
   if (card) {
-    card.classList.remove('att-present', 'att-absent', 'att-makeup', 'att-planned', 'att-pulse');
+    card.classList.remove('att-present', 'att-absent', 'att-makeup', 'att-planned', 'att-excused', 'att-pulse');
     if (now === 'present') card.classList.add('att-present');
     else if (now === 'absent') card.classList.add('att-absent');
     else if (now === 'makeup') card.classList.add('att-makeup');
+    else if (now === 'excused') card.classList.add('att-excused');
     void card.offsetWidth;
     card.classList.add('att-pulse');
     setTimeout(() => card.classList.remove('att-pulse'), 480);
@@ -2550,6 +2555,13 @@ function setAttendance(key, status, btnEl) {
       actionLabel: 'Назначить',
       onAction: () => openMakeupModal(null, { subject: subjFromKey, absentKey: key })
     });
+  }
+  if (now === 'excused') {
+    let removed = false;
+    for (let i = makeups.length - 1; i >= 0; i--)
+      if (makeups[i].absentKey === key && !makeups[i].done) { makeups.splice(i, 1); removed = true; }
+    if (removed) saveMakeups();
+    showToast(removed ? 'Уважительный пропуск: назначенная отработка снята' : 'Уважительный пропуск — отрабатывать не нужно', { duration: 3500 });
   }
   if (now === 'makeup') {
     if (btnEl) {
@@ -3001,6 +3013,9 @@ function buildDayMarksHtml(day, list) {
   if (hasAbsentOnDate(day)) {
     dots.push(`<i class="cal-mark absent" aria-hidden="true">${ABSENT_SVG}</i>`);
   }
+  if (Object.entries(attendance).some(([k, v]) => v === 'excused' && k.startsWith(toKey(day) + '|'))) {
+    dots.push(`<i class="cal-mark absent excused" aria-hidden="true">${ABSENT_SVG}</i>`);
+  }
   const dayMus = (typeof makeups !== 'undefined' && Array.isArray(makeups))
     ? makeups.filter(mu => mu.date === toKey(day)) : [];
   if (dayMus.some(mu => !mu.done)) dots.push('<i class="cal-mark makeup" aria-hidden="true"></i>');
@@ -3026,14 +3041,15 @@ function attButtonsHtml(date, c) {
   const k = escHtml(rawKey);
   const cur = attendance[rawKey] || '';
   const planned = findMakeupForAbsent(rawKey);
-  const showMakeup = cur === 'absent' || cur === 'makeup' || !!planned;
+  const showMakeup = cur === 'absent' || cur === 'makeup' || (!!planned && cur !== 'excused');
   const shortMuDate = iso => {
     if (!iso) return '';
     const p = iso.split('-');
     return p.length >= 3 ? `${p[2]}.${p[1]}` : iso;
   };
   let statusLine = '';
-  if (cur === 'makeup') statusLine = `<div class="att-status ok">✓ Отработано</div>`;
+  if (cur === 'excused') statusLine = `<div class="att-status excused">Уважительный пропуск</div>`;
+  else if (cur === 'makeup') statusLine = `<div class="att-status ok">✓ Отработано</div>`;
   else if (cur === 'absent' && planned && planned.date && !planned.done) {
     statusLine = `<div class="att-status warn">Назначена на ${shortMuDate(planned.date)}</div>`;
   } else if (cur === 'absent') statusLine = `<div class="att-status danger">Требуется отработка</div>`;
@@ -3044,7 +3060,10 @@ function attButtonsHtml(date, c) {
 
   let html = statusLine + `<div class="att-bar">` +
     `<button type="button" class="att-btn${cur === 'present' ? ' active' : ''}" data-ak="${k}" data-st="present">${gender === 'f' ? 'Была' : 'Был'}</button>` +
-    `<button type="button" class="att-btn${cur === 'absent' || (cur === '' && planned && !planned.done) ? ' active' : ''}" data-ak="${k}" data-st="absent">${gender === 'f' ? 'Пропустила' : gender === 'm' ? 'Пропустил' : 'Пропуск'}</button>`;
+    `<button type="button" class="att-btn${cur === 'absent' || cur === 'excused' || (cur === '' && planned && !planned.done) ? ' active' : ''}" data-ak="${k}" data-st="${cur === 'excused' ? 'excused' : 'absent'}">${gender === 'f' ? 'Пропустила' : gender === 'm' ? 'Пропустил' : 'Пропуск'}</button>`;
+  if (cur === 'absent' || cur === 'excused') {
+    html += `<button type="button" class="att-btn${cur === 'excused' ? ' active' : ''}" data-ak="${k}" data-st="${cur === 'excused' ? 'absent' : 'excused'}">Уваж.</button>`;
+  }
   if (showMakeup) {
     html += `<button type="button" class="att-btn makeup-reveal${cur === 'makeup' ? ' active' : ''}" data-ak="${k}" data-st="makeup">Отработано</button>`;
   }
@@ -3058,7 +3077,8 @@ function attItemClass(date, c, mark) {
   const planned = findMakeupForAbsent(key);
   let cls = c.type;
   if (mark && c.name === mark) cls += ' match';
-  if (cur === 'present') cls += ' att-present';
+  if (cur === 'excused') cls += ' att-excused';
+  else if (cur === 'present') cls += ' att-present';
   else if (cur === 'makeup') cls += ' att-makeup';
   else if (cur === 'absent' && planned && !planned.done) cls += ' att-planned';
   else if (cur === 'absent') cls += ' att-absent';
@@ -3194,13 +3214,14 @@ $('noteFab').onclick = () => openNoteModal(null);
 $('gradeFab').onclick = () => openGradeModal(null);
 
 // ---------- Кольцевая инфографика ----------
-function openRing() {
+function renderRing() {
   const entries = Object.entries(attendance);
   const pending = makeups.filter(m => !m.done);
   const planned = new Set(pending.map(m => m.absentKey).filter(Boolean));
   const data = [
     ['Посещения', entries.filter(([, v]) => v === 'present').length, 'var(--ok)'],
     ['Пропуски', entries.filter(([k, v]) => v === 'absent' && !planned.has(k)).length, 'var(--danger)'],
+    ['Уважительные пропуски', entries.filter(([, v]) => v === 'excused').length, '#a98bfa'],
     ['Открытые отработки', pending.length, 'var(--warn)'],
     ['Закрытые отработки', entries.filter(([, v]) => v === 'makeup').length +
       makeups.filter(m => m.done && !(m.absentKey && attendance[m.absentKey] === 'makeup')).length, '#6ea8fe']
@@ -3222,11 +3243,7 @@ function openRing() {
     `<div class="ring-center"><b>${total}</b><span>${pluralRu(total, 'отметка', 'отметки', 'отметок')}</span></div></div>` +
     `<ul class="ring-legend">` + data.map((d, i) => `<li><i style="background:${d[2]}"></i><span>${d[0]}</span><b>${pct[i]}%</b></li>`).join('') + `</ul>` +
     (total ? '' : '<p class="meta" style="text-align:center">Отметь первую пару, и кольцо заполнится.</p>');
-  $('ringModal').classList.add('open');
 }
-$('ringBtn').onclick = openRing;
-$('ringClose').onclick = () => $('ringModal').classList.remove('open');
-$('ringModal').onclick = e => { if (e.target === $('ringModal')) $('ringModal').classList.remove('open'); };
 
 // ---------- Предметы ----------
 const SUBJ_KEY = 'tt119120_subjects_v1';
@@ -3284,9 +3301,11 @@ function barsHtml(name) {
 
 function absentListHtml(name) {
   const list = listAttendanceByStatus('absent').filter(a => a.name === name).sort((a, b) => a.dateIso.localeCompare(b.dateIso));
-  return list.length
+  const ex = listAttendanceByStatus('excused').filter(a => a.name === name);
+  const exHtml = ex.length ? `<p class="meta">Уважительные: ${ex.map(a => fmtIsoDate(a.dateIso)).join(', ')}</p>` : '';
+  return exHtml + (list.length
     ? '<ul class="sb-hours sb-absent">' + list.map(a => `<li><b>${fmtIsoDate(a.dateIso)}</b><span>${escHtml(a.key.split('|')[1])}, ${a.key.endsWith('|lect') ? 'лекция' : 'практика'}</span></li>`).join('') + '</ul>'
-    : '<p class="meta sb-absent">Пропусков нет.</p>';
+    : '<p class="meta sb-absent">Пропусков без уважительной причины нет.</p>');
 }
 // Подсветить и показать нужный блок после перехода
 function showTarget(els) {
@@ -3998,14 +4017,17 @@ function renderMakeups() {
 
   const pending = makeups.filter(m => !m.done);
   const done = makeups.filter(m => m.done);
-  const sorted = [...pending, ...done];
-  $('muList').innerHTML = sorted.length
-    ? '<div class="makeup-list">' + sorted.map(makeupCardHtml).join('') + '</div>'
-    : '<div class="empty-state"><div class="empty-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><p>Пока нет назначенных отработок.</p></div>';
-
-  $('muFoldMeta').textContent = pending.length ? `открытых: ${pending.length}` : sorted.length ? 'все выполнены' : 'пока нет';
+  const marked = listAttendanceByStatus('makeup').filter(a => !done.some(m => m.absentKey === a.key));
+  const wrap = h => '<div class="makeup-list">' + h + '</div>';
+  const empty = t => `<p class="meta" style="text-align:center">${t}</p>`;
+  $('muList').innerHTML = pending.length ? wrap(pending.map(makeupCardHtml).join('')) : empty('Открытых отработок нет.');
+  const closed = done.map(makeupCardHtml).join('') + marked.map(a => `<div class="makeup-card" style="border-left-color:var(--ok)"><div class="makeup-info"><div class="makeup-title">${escHtml(a.name)}</div><div class="makeup-meta">${fmtIsoDate(a.dateIso)} · отмечено на паре</div></div></div>`).join('');
+  $('muDoneList').innerHTML = closed ? wrap(closed) : empty('Закрытых отработок пока нет.');
+  $('muFoldMeta').textContent = pending.length;
+  $('muDoneMeta').textContent = done.length + marked.length;
   bindMakeupCards($('muDetail'));
   bindMakeupCards($('muList'));
+  bindMakeupCards($('muDoneList'));
 }
 
 function makeupCardHtml(mu) {
@@ -4139,6 +4161,10 @@ function renderProfileStatDetail() {
       }).join('') + '</div>';
     }
     html += '</div>';
+    if (status === 'absent') {
+      const ex = listAttendanceByStatus('excused');
+      html += `<div class="card" style="margin-top:10px"><h2 style="margin-top:0">Уважительные пропуски</h2>` + (ex.length ? '<div class="makeup-list">' + ex.map(a => `<div class="makeup-card stat-clickable" data-open-date="${escHtml(a.dateIso)}" role="button" tabindex="0" style="border-left-color:#a98bfa"><div class="makeup-info"><div class="makeup-title">${escHtml(a.name)}</div><div class="makeup-meta">${fmtIsoDate(a.dateIso)} · ${a.time}</div></div></div>`).join('') + '</div>' : '<p class="meta">Пока пусто</p>') + '</div>';
+    }
   } else if (profileStatView === 'makeup') {
     const pending = makeups.filter(m => !m.done);
     const done = makeups.filter(m => m.done);
@@ -4221,12 +4247,14 @@ function renderProfileStatDetail() {
 
 let noteColorFilter = '';
 function renderProfile() {
+  renderRing();
   const s = getAllAttStats();
   const pct = getAttendancePercent();
+  const exN = listAttendanceByStatus('excused').length;
   $('profileSummary').innerHTML =
     `<div class="strip">` +
     `<button type="button" class="chip-card stat-compact ok${profileStatView === 'present' ? ' selected' : ''}" data-stat="present" style="cursor:pointer;text-align:left;border:none;font:inherit;color:inherit"><span class="chip-chevron">›</span><div class="chip-title">Посещения</div><div class="chip-val">${s.present}</div></button>` +
-    `<button type="button" class="chip-card danger stat-compact${profileStatView === 'absent' ? ' selected' : ''}" data-stat="absent" style="cursor:pointer;text-align:left;border:none;font:inherit;color:inherit"><span class="chip-chevron">›</span><div class="chip-title">Пропуски</div><div class="chip-val">${s.absent}</div></button>` +
+    `<button type="button" class="chip-card danger stat-compact${profileStatView === 'absent' ? ' selected' : ''}" data-stat="absent" style="cursor:pointer;text-align:left;border:none;font:inherit;color:inherit"><span class="chip-chevron">›</span><div class="chip-title">Пропуски</div><div class="chip-val">${s.absent}</div><div class="meta">уваж.: ${exN}</div></button>` +
     `<button type="button" class="chip-card warn stat-compact${profileStatView === 'makeup' ? ' selected' : ''}" data-stat="makeup" style="cursor:pointer;text-align:left;border:none;font:inherit;color:inherit"><span class="chip-chevron">›</span><div class="chip-title">Отработки</div><div class="chip-val">${s.makeup + makeups.filter(m => !m.done).length}</div></button>` +
     `<button type="button" class="chip-card stat-compact${profileStatView === 'pct' ? ' selected' : ''}" data-stat="pct" style="cursor:pointer;text-align:left;border:none;font:inherit;color:inherit"><span class="chip-chevron">›</span><div class="chip-title">Посещаемость</div><div class="chip-val">${pct !== null ? pct + '%' : '—'}</div></button>` +
     `</div>`;
@@ -4453,6 +4481,12 @@ function downloadOfflinePdf() {
   });
   y += 118;
 
+  const excused = listAttendanceByStatus('excused');
+  if (excused.length) {
+    section('Уважительные пропуски');
+    table([{ label: 'Дата', w: 200 }, { label: 'Предмет', w: CW - 200 }], excused.map(a => [fmtIsoDate(a.dateIso), a.name]));
+  }
+
   // Отработки: неотмеченные пропуски и всё назначенное
   section('Что нужно отработать');
   const absent = listAttendanceByStatus('absent');
@@ -4607,7 +4641,7 @@ function normalizeImportedNotes(rawNotes) {
 
 function normalizeImportedAttendance(rawAtt) {
   if (!rawAtt || typeof rawAtt !== 'object' || Array.isArray(rawAtt)) return null;
-  const allowed = new Set(['present', 'absent', 'makeup']);
+  const allowed = new Set(['present', 'absent', 'makeup', 'excused']);
   const cleaned = {};
   for (const [k, st] of Object.entries(rawAtt)) {
     if (typeof k === 'string' && allowed.has(st)) cleaned[k] = st;
