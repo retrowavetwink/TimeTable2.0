@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Расписание весеннего семестра</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#071211">
+<meta name="theme-color" content="#1e1e20">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Расписание">
@@ -16,35 +16,21 @@
 <style>
 /* ---------- Темы ---------- */
 :root,
+:root { --on-acc: #ffffff; }
+
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #071211;
-  --header-bg: rgba(7, 18, 17, 0.92);
-  --surface: #0e1e1c;
-  --surface-2: #132826;
-  --acc: #18a59b;
-  --acc-btn: #0b5c57;
-  --acc-hover: #0e706a;
-  --acc-soft: rgba(24, 165, 155, 0.16);
-  --acc-muted: #5da69f;
-  --lect: #60a5fa;
-  --text: #e6f2f0;
-  --muted: #84a39e;
-  --line: #1c3633;
-  --seg-bg: #0e1e1c;
-  --seg-active: #17312e;
-  --warn: #e0a458;
-  --warn-soft: rgba(224, 164, 88, 0.16);
-  --danger: #e56b6f;
-  --danger-soft: rgba(229, 107, 111, 0.16);
-  --ok: #2ab88f;
-  --ok-soft: rgba(42, 184, 143, 0.16);
-  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --bg: #1e1e20; --header-bg: rgba(30, 30, 32, 0.93); --surface: #27272a; --surface-2: #303034;
+  --acc: #7fd1b0; --acc-btn: #7fd1b0; --acc-hover: #9bdec3; --acc-soft: rgba(127, 209, 176, 0.15); --acc-muted: #6f9b89;
+  --on-acc: #1e1e20; --lect: #c3b1f0;
+  --text: #eef5f2; --muted: #9ea9a5; --line: #39463f;
+  --seg-bg: #27272a; --seg-active: #303034;
+  --warn: #f0b860; --warn-soft: rgba(240, 184, 96, 0.16);
+  --danger: #ff5f66; --danger-soft: rgba(255, 95, 102, 0.16);
+  --ok: #5fd6a8; --ok-soft: rgba(95, 214, 168, 0.16);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35); --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
   --elev: translateY(-1px);
-  --note-coral: #f0a830;
-  --note-mint: #2ab88f;
-  --note-violet: #a78bfa;
+  --note-coral: #f0a830; --note-mint: #3fc79c; --note-violet: #c4a7ff;
 }
 
 [data-theme="light"] {
@@ -58,7 +44,7 @@
   --acc-hover: #084743;
   --acc-soft: #e6f0ef;
   --acc-muted: #4b7f7b;
-  --lect: #2563eb;
+  --lect: #7b4b86;
   --text: #142220;
   --muted: #5e716e;
   --line: #e0e8e6;
@@ -78,17 +64,16 @@
   --note-violet: #7c5ce0;
 }
 
-:root { --on-acc: #ffffff; }
 
 [data-theme="lavender"] {
   color-scheme: dark;
-  --bg: #393939; --header-bg: rgba(57, 57, 57, 0.93); --surface: #434343; --surface-2: #4d4d4d;
-  --acc: #9a9afc; --acc-btn: #9a9afc; --acc-hover: #b4b4fd; --acc-soft: rgba(154, 154, 252, 0.18); --acc-muted: #8585c9;
-  --on-acc: #393939; --lect: #6fd3e0;
-  --text: #f4f4f6; --muted: #bdbdc4; --line: #5a5a5e;
-  --seg-bg: #434343; --seg-active: #4d4d4d;
+  --bg: #1e1e20; --header-bg: rgba(30, 30, 32, 0.93); --surface: #27272a; --surface-2: #303034;
+  --acc: #9a9afc; --acc-btn: #9a9afc; --acc-hover: #b4b4fd; --acc-soft: rgba(154, 154, 252, 0.17); --acc-muted: #8585c9;
+  --on-acc: #1e1e20; --lect: #e8cfa6;
+  --text: #f1f0f7; --muted: #a2a0ae; --line: #3d3b4d;
+  --seg-bg: #27272a; --seg-active: #303034;
   --warn: #f0b860; --warn-soft: rgba(240, 184, 96, 0.16);
-  --danger: #ff8a8e; --danger-soft: rgba(255, 138, 142, 0.16);
+  --danger: #ff5f66; --danger-soft: rgba(255, 95, 102, 0.16);
   --ok: #5fd6a8; --ok-soft: rgba(95, 214, 168, 0.16);
   --shadow: 0 4px 16px rgba(0, 0, 0, 0.35); --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
   --elev: translateY(-1px);
@@ -99,7 +84,7 @@
   color-scheme: dark;
   --bg: #1e1e20; --header-bg: rgba(30, 30, 32, 0.93); --surface: #27272a; --surface-2: #303034;
   --acc: #f1b2b8; --acc-btn: #f1b2b8; --acc-hover: #f7c8cc; --acc-soft: rgba(241, 178, 184, 0.15); --acc-muted: #a9858a;
-  --on-acc: #1e1e20; --lect: #9cbcf5;
+  --on-acc: #1e1e20; --lect: #a9cbb7;
   --text: #f6eeef; --muted: #aa9ea0; --line: #48393c;
   --seg-bg: #27272a; --seg-active: #303034;
   --warn: #f0b860; --warn-soft: rgba(240, 184, 96, 0.16);
@@ -409,8 +394,11 @@ select {
 }
 
 .item b { font-weight: 600; color: var(--text); }
-.item.prac b { color: var(--acc); }
-.item.lect b { color: var(--lect); }
+.item-head { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 2px; }
+.item-head b { min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
+.type-tag { flex-shrink: 0; margin-top: 1px; padding: 2px 8px; border-radius: 7px; font-size: 0.72rem; font-weight: 700; line-height: 1.5; }
+.type-tag.prac { color: var(--acc); background: color-mix(in srgb, var(--acc) 17%, transparent); }
+.type-tag.lect { color: var(--lect); background: color-mix(in srgb, var(--lect) 17%, transparent); }
 .item.window { opacity: 0.55; background: var(--surface-2); }
 .item.match {
   background: var(--acc-soft);
@@ -790,9 +778,9 @@ select {
 .day.selected .cal-mark.makeup { border-color: #fde68a; }
 .day.selected .cal-mark.makeup.done { border-color: #a7f3d0; background: #a7f3d0; }
 
-:is([data-theme="lavender"], [data-theme="pink"]) .day.selected .cal-mark:is(.absent, .makeup) { color: var(--on-acc); border-color: var(--on-acc); }
-:is([data-theme="lavender"], [data-theme="pink"]) .day.selected .cal-mark.makeup.done { background: var(--on-acc); }
-:is([data-theme="lavender"], [data-theme="pink"]) .day.selected .cal-mark.note { outline: 1px solid var(--on-acc); }
+:is([data-theme="dark"], [data-theme="lavender"], [data-theme="pink"]) .day.selected .cal-mark:is(.absent, .makeup) { color: var(--on-acc); border-color: var(--on-acc); }
+:is([data-theme="dark"], [data-theme="lavender"], [data-theme="pink"]) .day.selected .cal-mark.makeup.done { background: var(--on-acc); }
+:is([data-theme="dark"], [data-theme="lavender"], [data-theme="pink"]) .day.selected .cal-mark.note { outline: 1px solid var(--on-acc); }
 
 .legend {
   display: flex;
@@ -1679,15 +1667,12 @@ nav#tabs button .tab-icon .ic { display: block; width: 1.3rem; height: 1.3rem; }
 #backupReminder div { display: flex; gap: 8px; margin-top: 10px; }
 
 .notes-title { margin: 4px 0 12px; }
-#profileAddNoteBtn, #noteSearch, #shareAllNotes { width: 100%; margin-bottom: 10px; }
+#noteSearch, #shareAllNotes { width: 100%; margin-bottom: 10px; }
 #shareAllNotes { margin-top: 12px; text-align: center; }
 #shareAllNotes[hidden] { display: none; }
 
 .day.free:not(.selected) { opacity: 0.45; }
 .day.free.other-month:not(.selected) { opacity: 0.2; }
-.day.feast:not(.selected) { color: var(--warn); font-weight: 700; }
-.day.feast.free:not(.selected) { opacity: 0.75; }
-.feast-note { margin: 0 0 10px; color: var(--warn); font-weight: 600; }
 .filter-row { display: flex; gap: 8px; }
 .filter-row select { flex: 1; min-width: 0; }
 #exportIcsBtn { width: 44px; flex-shrink: 0; padding: 0; display: grid; place-items: center; color: var(--acc); }
@@ -1809,8 +1794,128 @@ nav#tabs button .tab-icon .ic { display: block; width: 1.3rem; height: 1.3rem; }
 #holdHint button { width: 100%; margin-top: 10px; }
 #holdHint[hidden] { display: none; }
 nav#tabs button.hinted { background: var(--acc-soft); color: var(--acc); }
-.menu-tip { text-align: center; }
 @media (prefers-reduced-motion: reduce) { .ob-hold, .ob-card, .ob-bubbles.show { animation: none; } }
+#nextClass .badge { display: inline-block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item[data-ak] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#classMenu { position: fixed; z-index: 60; width: 230px; display: flex; flex-direction: column; gap: 6px; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); animation: fadeIn 0.15s ease; }
+#classMenu[hidden] { display: none; }
+#classMenuTitle { font-size: 0.75rem; color: var(--muted); padding: 0 4px 2px; overflow-wrap: anywhere; }
+#classMenu button { padding: 11px 12px; text-align: left; font-weight: 600; border-radius: 12px; }
+.day-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.day-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; text-align: left; font-weight: 600; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-2); color: var(--text); }
+.day-tile.active { border: 2px solid var(--acc); background: var(--acc-soft); padding: 13px; }
+.day.marked { opacity: 1; border: 2px solid var(--acc); background: var(--acc-soft); box-shadow: inset 0 0 10px color-mix(in srgb, var(--acc) 40%, transparent), 0 3px 8px color-mix(in srgb, var(--acc) 30%, transparent); }
+.day.marked.selected { background: var(--acc-btn); border-color: var(--acc-btn); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--acc), 0 4px 10px color-mix(in srgb, var(--acc) 40%, transparent); }
+.menu-themes .theme-dot { box-shadow: 0 0 0 1.5px rgba(128, 140, 140, 0.75); }
+.list-card .item[data-ak] { display: block; }
+.item-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+.item-tags .time-tag, .item-tags .type-tag { display: inline-block; margin: 0; padding: 3px 9px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; line-height: 1.5; }
+.time-tag { color: var(--text); background: color-mix(in srgb, var(--text) 10%, transparent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.list-card .item[data-ak] > b { display: block; line-height: 1.35; overflow-wrap: anywhere; }
+.gender-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gender-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px; font-weight: 600; border: 2px solid var(--line); border-radius: 16px; background: var(--surface-2); color: var(--muted); }
+.gender-btn.active { border-color: var(--acc); background: var(--acc-soft); color: var(--acc); }
+.gender-btn .face { width: 52px; height: 52px; }
+.gender-label { display: block; font-size: 0.8rem; color: var(--muted); margin: 12px 0 6px; }
+.stat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#ringBtn { width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; padding: 0; color: var(--acc); border-radius: 12px; }
+#ringBtn .ic { width: 22px; height: 22px; }
+.ring-wrap { position: relative; width: 200px; margin: 4px auto 16px; }
+.ring-wrap svg { display: block; width: 100%; }
+.ring-wrap circle { fill: none; stroke-width: 5; }
+.ring-track { stroke: var(--line); }
+.ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ring-center b { font-size: 1.9rem; }
+.ring-center span { font-size: 0.75rem; color: var(--muted); }
+.ring-legend { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
+.ring-legend li { display: flex; align-items: center; gap: 10px; }
+.ring-legend i { width: 12px; height: 12px; border-radius: 4px; flex-shrink: 0; }
+.ring-legend span { flex: 1; }
+.fav-btn { flex-shrink: 0; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; margin: -6px 2px -6px -6px; border: none; background: none; color: var(--muted); }
+.fav-btn .ic { width: 20px; height: 20px; }
+.fav-btn[aria-pressed="true"] { color: var(--acc); }
+.fav-btn[aria-pressed="true"] .ic { fill: currentColor; }
+.grade-card-top .grade-sub-name { flex: 1; min-width: 0; }
+#diary, #makeupsPanel, #notesPanel { padding-bottom: 76px; }
+.fab { position: fixed; z-index: 30; right: max(16px, calc(50% - 344px)); bottom: calc(92px + env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; padding: 0; display: grid; place-items: center; border: none; border-radius: 18px; background: var(--acc-btn); color: var(--on-acc); box-shadow: 0 8px 20px color-mix(in srgb, var(--acc) 40%, transparent); }
+.fab[hidden] { display: none; }
+.fab .ic { width: 26px; height: 26px; }
+.gender-row { display: flex; gap: 8px; }
+.gender-btn { flex: 1; flex-direction: row; justify-content: center; gap: 8px; min-height: 44px; padding: 6px 10px; font-size: 0.88rem; border-width: 1px; border-radius: 12px; }
+.gender-btn .face { width: 26px; height: 26px; flex-shrink: 0; }
+.gender-btn .face * { stroke-width: 2.6; }
+.mu-plus { position: absolute; top: -7px; right: -5px; z-index: 2; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--acc-btn); color: var(--on-acc); border: 2px solid var(--surface); font-size: 1rem; font-weight: 700; line-height: 1; animation: fadeIn 0.15s ease; }
+#muCal .day { position: relative; overflow: visible; }
+#muCal .day.free:has(.mu-plus) { opacity: 1; }
+#muFold .makeup-list { margin-top: 4px; }
+.color-filter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+.color-chip { height: 40px; display: grid; place-items: center; padding: 0; font-weight: 600; font-size: 0.85rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.color-chip i { width: 18px; height: 18px; border-radius: 50%; }
+.color-chip[aria-pressed="true"] { border: 2px solid var(--acc); background: var(--acc-soft); }
+.sb-item { display: block; width: 100%; text-align: left; margin-bottom: 10px; color: var(--text); }
+.sb-title { display: block; font-weight: 700; margin-bottom: 8px; }
+.sb-foot, .sb-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; font-size: 0.8rem; color: var(--muted); }
+.sb-foot { margin-top: 10px; }
+.sb-bar { margin-bottom: 8px; }
+.sb-bar i { flex-basis: 100%; height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.sb-bar i b { display: block; height: 100%; background: var(--acc); }
+.sb-bar.lect i b { background: var(--lect); }
+.sb-exam { display: block; color: var(--warn); font-weight: 600; font-size: 0.85rem; margin-bottom: 8px; }
+.sb-actions { display: flex; gap: 8px; }
+.sb-actions button { flex: 1; padding: 11px 6px; font-weight: 600; border-radius: 12px; }
+.sb-stats { display: flex; justify-content: space-around; text-align: center; font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
+.sb-stats b { display: block; font-size: 1.3rem; color: var(--text); }
+.sb-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.sb-links a { padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--acc); text-decoration: none; font-weight: 600; font-size: 0.85rem; }
+.sb-hours { list-style: none; }
+.sb-hours li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; font-size: 0.85rem; }
+.sb-wide { width: 100%; text-align: center; }
+.sb-demo { margin-bottom: 10px; }
+#subjects h1 { margin-top: 10px; overflow-wrap: anywhere; }
+.item[data-ak]:not(.window) > b, #nextClass > b { cursor: pointer; }
+#muSuggest { position: fixed; z-index: 55; left: max(10px, calc(50% - 350px)); right: max(10px, calc(50% - 350px)); bottom: calc(86px + env(safe-area-inset-bottom, 0px)); padding: 14px; background: var(--surface); border: 2px solid var(--acc); border-radius: 16px; box-shadow: var(--shadow); font-size: 0.9rem; }
+#muSuggest[hidden] { display: none; }
+#muSuggest div { display: flex; gap: 8px; margin-top: 10px; }
+#muSuggest button { flex: 1; padding: 10px; }
+.sb-teacher { margin-bottom: 10px; }
+.sb-teacher b { display: block; margin: 6px 0 10px; }
+.sb-actions button { font-size: 0.85rem; white-space: nowrap; }
+.sb-teacher .sb-links { flex-wrap: nowrap; gap: 6px; }
+.sb-teacher .sb-links a { padding: 9px 8px; font-size: 0.8rem; white-space: nowrap; text-align: center; }
+.sb-teacher .sb-links a:not([href^="tel:"]) { flex: 1; }
+.ob-practice { padding: 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface-2); }
+.ob-practice p { text-align: center; font-weight: 600; font-size: 0.9rem; }
+.ob-bubbles { justify-content: flex-end; flex-wrap: nowrap; margin: 8px 0 6px; }
+.ob-bubbles span { display: flex; align-items: center; gap: 5px; padding: 7px 10px; background: var(--surface); }
+.ob-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 5px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.ob-tab, .ob-nav .ob-hold { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: auto; margin: 0; padding: 6px 0; font-size: 0.68rem; }
+.ob-tab { color: var(--muted); }
+.ob-nav .ic { width: 20px; height: 20px; }
+.ob-nav .ob-hold { border: 1px solid var(--acc); border-radius: 12px; background: var(--acc-soft); color: var(--acc); }
+.ob-step[data-step="2"] .ob-list { gap: 8px; }
+.ob-step[data-step="2"] .ob-ic { width: 32px; height: 32px; }
+.ob-step[data-step="2"] .ob-practice { margin-top: 12px; }
+.ob-final { display: flex; flex-direction: column; align-items: center; padding: 18px 0 6px; }
+.ob-final-icon { display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: 16px; border-radius: 24px; background: var(--acc-soft); color: var(--acc); }
+.ob-final-icon .ic { width: 34px; height: 34px; }
+.ob-final .ob-title, .ob-final .ob-text { text-align: center; }
+.sb-link { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; text-align: left; color: var(--text); }
+.sb-stats { gap: 8px; }
+.sb-stats button { flex: 1; padding: 8px 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--muted); font-size: 0.75rem; }
+.sb-absent { margin-top: 10px; }
+.sb-flash { outline: 2px solid var(--acc); outline-offset: 2px; }
+.modal .field label.task-switch { text-transform: none; font-size: 0.9rem; display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-weight: 600; color: var(--text); }
+.task-switch input, .task input { width: 18px; height: 18px; flex-shrink: 0; margin: 0; accent-color: var(--acc); }
+.task-list { display: flex; flex-direction: column; }
+.task { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 5px 0; color: var(--text); font-size: 0.9rem; overflow-wrap: anywhere; }
+.task span { min-width: 0; }
+.task input:checked + span { color: var(--muted); text-decoration: line-through; }
+.sb-wrap { position: relative; }
+.sb-wrap .sb-title { padding-right: 36px; }
+.sb-wrap .fav-btn { position: absolute; top: 10px; right: 8px; margin: 0; }
+.sb-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.sb-head h1 { min-width: 0; }
+.sb-head .fav-btn { margin: 10px 0 0; }
 /* Поля даты: iOS не должен растягивать их шире окна */
 .field { min-width: 0; }
 input[type="date"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-width: 0; max-width: 100%; height: 44px; box-sizing: border-box; }
@@ -1869,6 +1974,7 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
         <button type="button" class="btn-ghost" id="backupLater">Напомнить позже</button>
       </div>
     </div>
+    <div id="examReminder"></div>
     <div id="nextClass"></div>
     <h2 id="dayTitle"></h2>
     <div id="dayList"></div>
@@ -1908,14 +2014,11 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
 
   <!-- 3: Дневник -->
   <section class="panel" id="diary">
-    <div id="diarySummary"></div>
     <div id="diaryGrades"></div>
   </section>
 
   <!-- 4: Отработки -->
   <section class="panel" id="makeupsPanel">
-    <button type="button" class="btn-primary" id="assignMakeupBtn" style="width:100%;margin-bottom:12px">+ Назначить отработку</button>
-    <p class="meta" style="margin:0 0 10px">Тот же календарь, что в разделе «Календарь». Долгое нажатие на день — заметка или отработка.</p>
     <div class="bar">
       <h2 id="muMonth"></h2>
       <button id="muPrev" aria-label="Предыдущий месяц">‹</button>
@@ -1934,8 +2037,10 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
       </div>
     </div>
     <div id="muDetail"></div>
-    <h2>Все отработки</h2>
-    <div id="muList"></div>
+    <details class="profile-fold" id="muFold">
+      <summary class="profile-fold-sum"><span>Все отработки</span><span class="meta" id="muFoldMeta"></span></summary>
+      <div class="profile-fold-body"><div id="muList"></div></div>
+    </details>
   </section>
 
   <!-- 5: Профиль -->
@@ -1943,8 +2048,12 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
     <div class="name-field-card">
       <label for="userNameInput">Ваше имя</label>
       <input type="text" id="userNameInput" placeholder="Например: Георгий" maxlength="40" autocomplete="name">
+      <span class="gender-label">Группа</span>
+      <div class="gender-row" role="group" aria-label="Группа"><button type="button" class="gender-btn" data-group="119" aria-pressed="false">119</button><button type="button" class="gender-btn" data-group="120" aria-pressed="false">120</button></div>
+      <span class="gender-label">Пол</span>
+      <div class="gender-row" role="group" aria-label="Пол"><button type="button" class="gender-btn" data-gender="m" aria-pressed="false"><svg class="face" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="21" r="9"/><path d="M15 19c0-7 4-10 9-10s10 3 9 10c-4 0-9-1-12-5-1 3-3 5-6 5zM9 43c1-8 7-11 15-11s14 3 15 11M20 32.500l4 4 4-4"/></svg><span>Мужской</span></button><button type="button" class="gender-btn" data-gender="f" aria-pressed="false"><svg class="face" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="21" r="9"/><path d="M15 19c5 0 10-2 12-6 1 3 3 5 6 6M14 31c-2-3-2-7-2-12C12 11 17 7 24 7s12 4 12 12c0 5 0 9-2 12M9 43c1-8 7-11 15-11s14 3 15 11"/></svg><span>Женский</span></button></div>
     </div>
-    <h2>Общая статистика</h2>
+    <div class="stat-head"><h2>Общая статистика</h2><button type="button" id="ringBtn" aria-label="Показать кольцевую инфографику" title="Инфографика"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-width="4" stroke-dasharray="33 5 8 4"/></svg></button></div>
     <p class="meta" id="profileStatHint" style="margin:-4px 0 10px">Нажмите на плашку, чтобы открыть детали</p>
     <div id="profileSummary"></div>
     <div id="profileStatDetail" hidden></div>
@@ -1960,7 +2069,6 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
   <!-- 6: Заметки -->
   <section class="panel" id="notesPanel">
     <h1 class="notes-title">Заметки</h1>
-    <button type="button" class="btn-primary" id="profileAddNoteBtn">+ Новая заметка</button>
     <input type="search" id="noteSearch" placeholder="Поиск по тексту" aria-label="Поиск по заметкам">
     <div class="notes-filter-bar">
       <select id="profileNoteSubject" aria-label="Фильтр заметок по предмету"></select>
@@ -1970,6 +2078,7 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
         <option value="no-date">Без даты</option>
       </select>
     </div>
+    <div class="color-filter" role="group" aria-label="Фильтр по цвету"><button type="button" class="color-chip" data-note-filter="" aria-pressed="true" aria-label="Все цвета">Все</button><button type="button" class="color-chip" data-note-filter="coral" aria-pressed="false" aria-label="Только жёлтые"><i style="background:var(--note-coral)"></i></button><button type="button" class="color-chip" data-note-filter="mint" aria-pressed="false" aria-label="Только зелёные"><i style="background:var(--note-mint)"></i></button><button type="button" class="color-chip" data-note-filter="violet" aria-pressed="false" aria-label="Только фиолетовые"><i style="background:var(--note-violet)"></i></button></div>
     <div id="profileNotes"></div>
     <button type="button" class="btn-backup" id="shareAllNotes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg> Отправить все заметки</button>
   </section>
@@ -2000,7 +2109,8 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
         </div>
       </div>
       <div class="field">
-        <label for="noteText">Заметка</label>
+        <label class="task-switch"><input type="checkbox" id="noteIsList"><span>Список задач</span></label>
+        <label for="noteText" id="noteTextLabel">Заметка</label>
         <textarea id="noteText" placeholder="Например: сдать препарат, взять методичку..." required></textarea>
       </div>
       <div class="modal-foot">
@@ -2088,10 +2198,11 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
       <button type="button" id="closeQuickDayBtn" aria-label="Закрыть">✕</button>
     </div>
     <p class="meta" id="quickDayMeta" style="margin-bottom:12px"></p>
-    <div class="quick-sheet-actions">
-      <button type="button" class="quick-note-btn" id="quickNoteBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg> Заметка</button>
-      <button type="button" class="quick-att-btn" id="quickMakeupBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg> Отработка</button>
-      <button type="button" class="quick-att-btn" id="quickViewBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Открыть день</button>
+    <div class="day-tiles">
+      <button type="button" class="day-tile" id="quickMarkBtn"><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4h12l-3 4.5 3 4.5H6"/></svg></span><span class="day-tile-label">Отметить</span></button>
+      <button type="button" class="day-tile" id="quickNoteBtn"><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg></span><span class="day-tile-label">Заметка</span></button>
+      <button type="button" class="day-tile" id="quickMakeupBtn"><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="day-tile-label">Отработка</span></button>
+      <button type="button" class="day-tile" id="quickViewBtn"><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="day-tile-label">Открыть день</span></button>
     </div>
   </div>
 </div>
@@ -2099,6 +2210,24 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
 <input type="file" id="backupFileInput" accept=".json,application/json" style="display:none">
 <nav id="tabs" aria-label="Основная навигация"></nav>
 <div id="toastHost"></div>
+<div id="muSuggest" role="status" hidden>
+  <p id="muSuggestText"></p>
+  <div><button type="button" class="btn-primary" id="muSuggestOk">Назначить</button><button type="button" id="muSuggestNo">Не сейчас</button></div>
+</div>
+<div class="modal-backdrop" id="ringModal" role="dialog" aria-modal="true" aria-label="Инфографика посещаемости">
+  <div class="modal">
+    <div class="modal-head"><h3>Инфографика</h3><button type="button" id="ringClose" aria-label="Закрыть">✕</button></div>
+    <div id="ringBody"></div>
+  </div>
+</div>
+<button type="button" id="noteFab" class="fab" aria-label="Новая заметка" title="Новая заметка" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<button type="button" id="muFab" class="fab" aria-label="Назначить отработку" title="Назначить отработку" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<button type="button" class="fab" id="gradeFab" aria-label="Добавить оценку" title="Добавить оценку" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<div id="classMenu" role="group" aria-label="Действия с занятием" hidden>
+  <div id="classMenuTitle"></div>
+  <button type="button" id="classGradeBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg> Оценка</button>
+  <button type="button" id="classNoteBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg> Заметка</button>
+</div>
 <div id="quickMenu" role="group" aria-label="Быстрые действия" hidden>
   <button type="button" id="moreQuickNote"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg> Быстрая заметка</button>
   <button type="button" id="moreQuickGrade"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg> Быстрая оценка</button>
@@ -2112,9 +2241,9 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
       <button type="button" id="closeMoreBtn" aria-label="Закрыть">✕</button>
     </div>
     <div class="menu-themes" role="group" aria-label="Тема оформления">
-        <button type="button" class="ob-theme-btn" data-theme-pick="dark" aria-label="Тёмная тема" title="Тёмная"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
-        <button type="button" class="ob-theme-btn" data-theme-pick="light" aria-label="Светлая тема" title="Светлая"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg></button>
-        <button type="button" class="ob-theme-btn" data-theme-pick="lavender" aria-label="Лавандовая тема" title="Лавандовая"><i class="theme-dot" style="background:#9a9afc"></i></button>
+        <button type="button" class="ob-theme-btn" data-theme-pick="dark" aria-label="Зелёная тема" title="Зелёная"><i class="theme-dot" style="background:#7fd1b0"></i></button>
+        <button type="button" class="ob-theme-btn" data-theme-pick="light" aria-label="Светлая тема" title="Светлая"><i class="theme-dot" style="background:#ffffff"></i></button>
+        <button type="button" class="ob-theme-btn" data-theme-pick="lavender" aria-label="Фиолетовая тема" title="Фиолетовая"><i class="theme-dot" style="background:#9a9afc"></i></button>
         <button type="button" class="ob-theme-btn" data-theme-pick="pink" aria-label="Розовая тема" title="Розовая"><i class="theme-dot" style="background:#f1b2b8"></i></button>
       </div>
     <div class="more-sheet-list">
@@ -2140,8 +2269,6 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
         <span class="msi-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg></span>
         <span>Чат в Telegram<span class="msi-sub">открыть группу</span></span>
       </a>
-      <button type="button" class="btn-ghost" id="replayOb">Показать знакомство ещё раз</button>
-      <p class="meta menu-tip">Удерживайте «Ещё» для быстрой заметки или оценки.</p>
       
     </div>
   </div>
@@ -2173,25 +2300,31 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
       <p class="ob-text">Расписание, посещаемость, оценки и отработки в одном месте.</p>
       <label class="ob-label" for="obName">Как к вам обращаться? Можно не заполнять</label>
       <input type="text" id="obName" placeholder="Например: Георгий" maxlength="40" autocomplete="given-name">
+      <span class="ob-label">Ваша группа</span>
+      <div class="gender-row" role="group" aria-label="Группа"><button type="button" class="gender-btn" data-group="119" aria-pressed="false">119</button><button type="button" class="gender-btn" data-group="120" aria-pressed="false">120</button></div>
+      <span class="ob-label">Ваш пол</span>
+      <div class="gender-row" role="group" aria-label="Пол"><button type="button" class="gender-btn" data-gender="m" aria-pressed="false"><svg class="face" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="21" r="9"/><path d="M15 19c0-7 4-10 9-10s10 3 9 10c-4 0-9-1-12-5-1 3-3 5-6 5zM9 43c1-8 7-11 15-11s14 3 15 11M20 32.500l4 4 4-4"/></svg><span>Мужской</span></button><button type="button" class="gender-btn" data-gender="f" aria-pressed="false"><svg class="face" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="21" r="9"/><path d="M15 19c5 0 10-2 12-6 1 3 3 5 6 6M14 31c-2-3-2-7-2-12C12 11 17 7 24 7s12 4 12 12c0 5 0 9-2 12M9 43c1-8 7-11 15-11s14 3 15 11"/></svg><span>Женский</span></button></div>
     </div>
     <div class="ob-step" data-step="1">
       <h2 class="ob-title">Выберите тему</h2>
       <p class="ob-text">Она сразу применится. Сменить можно в меню «Ещё».</p>
-      <div class="ob-themes"><button type="button" class="ob-theme" data-ob-theme="dark"><span class="ob-preview" style="--p-bg:#071211;--p-acc:#18a59b" aria-hidden="true"><i></i><i></i><i></i></span><span>Тёмная</span></button><button type="button" class="ob-theme" data-ob-theme="light"><span class="ob-preview" style="--p-bg:#f4f7f6;--p-acc:#0b5c57" aria-hidden="true"><i></i><i></i><i></i></span><span>Светлая</span></button><button type="button" class="ob-theme" data-ob-theme="lavender"><span class="ob-preview" style="--p-bg:#393939;--p-acc:#9a9afc" aria-hidden="true"><i></i><i></i><i></i></span><span>Лавандовый</span></button><button type="button" class="ob-theme" data-ob-theme="pink"><span class="ob-preview" style="--p-bg:#1e1e20;--p-acc:#f1b2b8" aria-hidden="true"><i></i><i></i><i></i></span><span>Розовый</span></button></div>
+      <div class="ob-themes"><button type="button" class="ob-theme" data-ob-theme="dark"><span class="ob-preview" style="--p-bg:#1e1e20;--p-acc:#7fd1b0" aria-hidden="true"><i></i><i></i><i></i></span><span>Зелёная</span></button><button type="button" class="ob-theme" data-ob-theme="light"><span class="ob-preview" style="--p-bg:#f4f7f6;--p-acc:#0b5c57" aria-hidden="true"><i></i><i></i><i></i></span><span>Светлая</span></button><button type="button" class="ob-theme" data-ob-theme="lavender"><span class="ob-preview" style="--p-bg:#1e1e20;--p-acc:#9a9afc" aria-hidden="true"><i></i><i></i><i></i></span><span>Фиолетовая</span></button><button type="button" class="ob-theme" data-ob-theme="pink"><span class="ob-preview" style="--p-bg:#1e1e20;--p-acc:#f1b2b8" aria-hidden="true"><i></i><i></i><i></i></span><span>Розовая</span></button></div>
     </div>
     <div class="ob-step" data-step="2">
       <h2 class="ob-title">Навигация внизу</h2>
-      <ul class="ob-list"><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Сегодня</b>Ближайшая пара и отметки «Был» или «Пропуск»</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Календарь</b>Пары, заметки и отработки по датам</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span><b>Профиль</b>Статистика и бэкап</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg></span><span><b>Ещё</b>Заметки, дневник, отработки, предметы, темы</span></li></ul>
+      <ul class="ob-list"><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Сегодня</b>Ближайшая пара и отметки «Был» или «Пропуск»</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Календарь</b>Пары, отметки дат и заметки</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span><b>Профиль</b>Группа, статистика и бэкап</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg></span><span><b>Ещё</b>Предметы, дневник, отработки, заметки</span></li></ul>
       <div class="ob-practice">
-        <p id="obPracticeText" aria-live="polite"><b>Секрет кнопки «Ещё»:</b> нажмите и удерживайте её. Попробуйте:</p>
-        <div class="ob-bubbles" id="obBubbles"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg> Быстрая заметка</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg> Быстрая оценка</span></div>
-        <button type="button" class="ob-hold" id="obHold"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg><span>Ещё</span></button>
+        <p id="obPracticeText" aria-live="polite">Попробуй зажать кнопку «Ещё»</p>
+        <div class="ob-bubbles" id="obBubbles"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg> Заметка</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg> Оценка</span></div>
+        <div class="ob-nav"><span class="ob-tab" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Сегодня</span></span><span class="ob-tab" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Календарь</span></span><span class="ob-tab" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Профиль</span></span><button type="button" class="ob-hold" id="obHold"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg><span>Ещё</span></button></div>
       </div>
     </div>
     <div class="ob-step" data-step="3">
-      <h2 class="ob-title">Всё готово</h2>
-      <p class="ob-text">Отмечайте пары на экране «Сегодня». Если пропустили занятие, там же можно назначить отработку.</p>
-      <p class="ob-text">Есть чат в Telegram: там удобно общаться.</p>
+      <div class="ob-final">
+        <span class="ob-final-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg></span>
+        <h2 class="ob-title">На этом всё</h2>
+        <p class="ob-text">Вступай в новый чат в TG – там удобнее</p>
+      </div>
       <a class="ob-chat" id="obTgJoin" href="https://t.me/+YB7Htk8LHYgzOWIy" target="_blank" rel="noopener noreferrer">Вступить в чат</a>
     </div>
     <div class="ob-actions">
@@ -2296,6 +2429,22 @@ try {
   });
 } catch {}
 
+// ---------- Локальное хранилище отмеченных дат ----------
+const MARKS_KEY = 'tt119120_marks_v1';
+let markedDays = {};
+try { markedDays = JSON.parse(localStorage.getItem(MARKS_KEY) || '{}') || {}; } catch {}
+function saveMarkedDays() {
+  try { localStorage.setItem(MARKS_KEY, JSON.stringify(markedDays)); }
+  catch { showToast('Не удалось сохранить отметку даты'); }
+}
+
+// ---------- Пол и избранные предметы ----------
+const GENDER_KEY = 'tt119120_gender';
+const FAVS_KEY = 'tt119120_favs';
+let gender = '', favs = [];
+try { gender = localStorage.getItem(GENDER_KEY) || ''; } catch {}
+try { const f = JSON.parse(localStorage.getItem(FAVS_KEY) || '[]'); if (Array.isArray(f)) favs = f; } catch {}
+
 // ---------- Локальное хранилище посещаемости ----------
 const ATT_KEY = 'tt119120_attendance_v1';
 let attendance = {};
@@ -2383,6 +2532,7 @@ function setAttendance(key, status, btnEl) {
   renderDiary();
   renderMakeups();
   renderSubjects();
+  if (now === 'absent') suggestMakeup(key); else $('muSuggest').hidden = true;
 }
 
 function getAllAttStats(filterName = '') {
@@ -2472,6 +2622,8 @@ function addNote(subjectName, dateIso, text, color) {
     subject: subjectName || '',
     date: dateIso || '',
     text: text.trim(),
+    list: $('noteIsList').checked,
+    done: [],
     color: NOTE_COLORS.includes(color) ? color : 'coral'
   });
   saveNotes();
@@ -2485,6 +2637,8 @@ function updateNote(id, subjectName, dateIso, text, color) {
   n.subject = subjectName || '';
   n.date = dateIso || '';
   n.text = text.trim();
+  n.list = $('noteIsList').checked;
+  n.done = (n.done || []).filter(t => taskLines(n).includes(t));
   n.color = NOTE_COLORS.includes(color) ? color : (n.color || 'coral');
   saveNotes();
   renderCalendar();
@@ -2514,7 +2668,7 @@ function deleteNote(id) {
 async function shareNotes(list) {
   if (!list.length) { showToast('Заметок пока нет'); return; }
   const text = list.map(n =>
-    `${n.subject || 'Без предмета'} · ${fmtIsoDate(n.date)}\n${n.text}`).join('\n\n');
+    `${n.subject || 'Без предмета'} · ${fmtIsoDate(n.date)}\n${n.list ? taskLines(n).map(t => `${(n.done || []).includes(t) ? '☑' : '☐'} ${t}`).join('\n') : n.text}`).join('\n\n');
   if (navigator.share) {
     try { await navigator.share({ text }); return; }
     catch (err) { if (err.name === 'AbortError') return; }
@@ -2817,19 +2971,18 @@ function attButtonsHtml(date, c) {
     return p.length >= 3 ? `${p[2]}.${p[1]}` : iso;
   };
   let statusLine = '';
-  if (cur === 'present') statusLine = `<div class="att-status ok">✓ Был</div>`;
-  else if (cur === 'makeup') statusLine = `<div class="att-status ok">✓ Отработано</div>`;
+  if (cur === 'makeup') statusLine = `<div class="att-status ok">✓ Отработано</div>`;
   else if (cur === 'absent' && planned && planned.date && !planned.done) {
     statusLine = `<div class="att-status warn">Назначена на ${shortMuDate(planned.date)}</div>`;
-  } else if (cur === 'absent') statusLine = `<div class="att-status danger">Пропуск</div>`;
+  } else if (cur === 'absent') statusLine = `<div class="att-status danger">Требуется отработка</div>`;
   else if (planned && planned.done) statusLine = `<div class="att-status ok">✓ Отработано</div>`;
   else if (planned && planned.date && !planned.done) {
     statusLine = `<div class="att-status warn">Назначена на ${shortMuDate(planned.date)}</div>`;
   }
 
   let html = statusLine + `<div class="att-bar">` +
-    `<button type="button" class="att-btn${cur === 'present' ? ' active' : ''}" data-ak="${k}" data-st="present">Был</button>` +
-    `<button type="button" class="att-btn${cur === 'absent' || (cur === '' && planned && !planned.done) ? ' active' : ''}" data-ak="${k}" data-st="absent">Пропуск</button>`;
+    `<button type="button" class="att-btn${cur === 'present' ? ' active' : ''}" data-ak="${k}" data-st="present">${gender === 'f' ? 'Была' : 'Был'}</button>` +
+    `<button type="button" class="att-btn${cur === 'absent' || (cur === '' && planned && !planned.done) ? ' active' : ''}" data-ak="${k}" data-st="absent">${gender === 'f' ? 'Пропустила' : gender === 'm' ? 'Пропустил' : 'Пропуск'}</button>`;
   if (showMakeup) {
     html += `<button type="button" class="att-btn makeup-reveal${cur === 'makeup' ? ' active' : ''}" data-ak="${k}" data-st="makeup">Отработано</button>`;
   }
@@ -2853,8 +3006,9 @@ function attItemClass(date, c, mark) {
 
 const rows = (list, date, mark) => `<div class="list-card">` + list.map(c =>
   `<div class="item ${attItemClass(date, c, mark)}" data-ak="${escHtml(attKey(date, c))}">` +
-  `<div class="time">${c.time}</div>` +
-  `<div><b>${escHtml(c.name)}</b><div class="meta">${typeName[c.type]} · ${fmtDate(date)}</div>${attButtonsHtml(date, c)}</div>` +
+  `<div class="item-tags"><span class="time-tag">${c.time}</span>` +
+  (c.type === 'window' ? '' : `<span class="type-tag ${c.type}">${c.type === 'lect' ? 'Лекция' : 'Практика'}</span>`) + `</div>` +
+  `<b>${escHtml(c.name)}</b>${attButtonsHtml(date, c)}` +
   `</div>`
 ).join('') + `</div>`;
 
@@ -2883,6 +3037,340 @@ document.addEventListener('click', e => {
   }
 });
 
+// ---------- Долгое нажатие на занятие ----------
+(function initClassMenu() {
+  const menu = $('classMenu');
+  let timer = null, target = null, start = null, pressed = false;
+  const cancel = () => { clearTimeout(timer); timer = null; };
+  const close = () => { menu.hidden = true; };
+  const classRow = e => {
+    const row = e.target.closest('.item[data-ak]');
+    return row && !e.target.closest('button') && !row.dataset.ak.endsWith('|window') ? row : null;
+  };
+  function open(row, x, y) {
+    cancel();
+    const [date, , name] = row.dataset.ak.split('|');
+    target = { date, name };
+    $('classMenuTitle').textContent = `${name}, ${fmtIsoDate(date)}`;
+    menu.hidden = false;
+    // Меню над пальцем и в пределах экрана
+    const w = menu.offsetWidth, h = menu.offsetHeight;
+    menu.style.left = Math.max(8, Math.min(x - w / 2, innerWidth - w - 8)) + 'px';
+    menu.style.top = (y - h - 16 > 8 ? y - h - 16 : Math.min(y + 16, innerHeight - h - 8)) + 'px';
+    haptic(20);
+  }
+  document.addEventListener('pointerdown', e => {
+    pressed = false;
+    if (!e.target.closest('#classMenu')) close();
+    const row = classRow(e);
+    if (!row || e.button !== 0) return;
+    start = { x: e.clientX, y: e.clientY };
+    timer = setTimeout(() => { pressed = true; open(row, start.x, start.y); }, 480);
+  });
+  // Прокрутка пальцем не должна открывать меню
+  document.addEventListener('pointermove', e => {
+    if (timer && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 10) cancel();
+  });
+  ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, cancel));
+  document.addEventListener('scroll', () => { cancel(); close(); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  document.addEventListener('contextmenu', e => {
+    const row = classRow(e);
+    if (!row) return;
+    e.preventDefault();
+    if (menu.hidden) open(row, e.clientX, e.clientY);
+  });
+  $('classGradeBtn').onclick = () => { close(); openGradeModal(null, target.name, target.date); };
+  $('classNoteBtn').onclick = () => { close(); openNoteModal(null, target.name, target.date); };
+})();
+
+// ---------- Пол ----------
+function paintGender() {
+  document.querySelectorAll('[data-gender]').forEach(b => {
+    b.classList.toggle('active', b.dataset.gender === gender);
+    b.setAttribute('aria-pressed', b.dataset.gender === gender);
+  });
+}
+function setGender(value) {
+  gender = value;
+  try { localStorage.setItem(GENDER_KEY, value); } catch {}
+  paintGender();
+  renderNext();
+  renderDetail();
+}
+document.querySelectorAll('[data-gender]').forEach(b => { b.onclick = () => setGender(b.dataset.gender); });
+paintGender();
+
+// ---------- Группа ----------
+const GROUP_KEY = 'tt119120_group';
+let group = '';
+try { group = localStorage.getItem(GROUP_KEY) || ''; } catch {}
+function setGroup(value) {
+  group = value;
+  try { localStorage.setItem(GROUP_KEY, value); } catch {}
+  document.querySelectorAll('[data-group]').forEach(b => {
+    b.classList.toggle('active', b.dataset.group === group);
+    b.setAttribute('aria-pressed', b.dataset.group === group);
+  });
+}
+document.querySelectorAll('[data-group]').forEach(b => { b.onclick = () => setGroup(b.dataset.group); });
+setGroup(group);
+
+// ---------- Избранное и кнопка оценки ----------
+document.addEventListener('click', e => {
+  const star = e.target.closest('.fav-btn');
+  if (!star) return;
+  const name = star.dataset.fav;
+  favs = favs.includes(name) ? favs.filter(x => x !== name) : [...favs, name];
+  try { localStorage.setItem(FAVS_KEY, JSON.stringify(favs)); } catch {}
+  renderDiary();
+  if (currentPanel === 2) renderSubjects();
+});
+$('noteFab').onclick = () => openNoteModal(null);
+$('gradeFab').onclick = () => openGradeModal(null);
+
+// ---------- Кольцевая инфографика ----------
+function openRing() {
+  const entries = Object.entries(attendance);
+  const pending = makeups.filter(m => !m.done);
+  const planned = new Set(pending.map(m => m.absentKey).filter(Boolean));
+  const data = [
+    ['Посещения', entries.filter(([, v]) => v === 'present').length, 'var(--ok)'],
+    ['Пропуски', entries.filter(([k, v]) => v === 'absent' && !planned.has(k)).length, 'var(--danger)'],
+    ['Открытые отработки', pending.length, 'var(--warn)'],
+    ['Закрытые отработки', entries.filter(([, v]) => v === 'makeup').length +
+      makeups.filter(m => m.done && !(m.absentKey && attendance[m.absentKey] === 'makeup')).length, '#6ea8fe']
+  ];
+  const total = data.reduce((n, d) => n + d[1], 0);
+  // Проценты округляются так, чтобы в сумме было ровно 100
+  const pct = data.map(d => total ? Math.floor(d[1] * 100 / total) : 0);
+  if (total) data.map((d, i) => [d[1] * 100 / total - pct[i], i]).sort((a, b) => b[0] - a[0])
+    .slice(0, 100 - pct.reduce((a, b) => a + b, 0)).forEach(([, i]) => pct[i]++);
+  let offset = 25;
+  const arcs = data.map((d, i) => {
+    const len = total ? d[1] * 100 / total : 0;
+    const arc = len ? `<circle cx="21" cy="21" r="15.915" style="stroke:${d[2]}" stroke-dasharray="${len} ${100 - len}" stroke-dashoffset="${offset}"/>` : '';
+    offset -= len;
+    return arc;
+  }).join('');
+  $('ringBody').innerHTML =
+    `<div class="ring-wrap"><svg viewBox="0 0 42 42" aria-hidden="true"><circle class="ring-track" cx="21" cy="21" r="15.915"/>${arcs}</svg>` +
+    `<div class="ring-center"><b>${total}</b><span>${pluralRu(total, 'отметка', 'отметки', 'отметок')}</span></div></div>` +
+    `<ul class="ring-legend">` + data.map((d, i) => `<li><i style="background:${d[2]}"></i><span>${d[0]}</span><b>${pct[i]}%</b></li>`).join('') + `</ul>` +
+    (total ? '' : '<p class="meta" style="text-align:center">Отметьте первую пару, и кольцо заполнится.</p>');
+  $('ringModal').classList.add('open');
+}
+$('ringBtn').onclick = openRing;
+$('ringClose').onclick = () => $('ringModal').classList.remove('open');
+$('ringModal').onclick = e => { if (e.target === $('ringModal')) $('ringModal').classList.remove('open'); };
+
+// ---------- Предметы ----------
+const SUBJ_KEY = 'tt119120_subjects_v1';
+const readJson = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) || def; } catch { return def; } };
+const writeJson = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { showToast('Не удалось сохранить'); } };
+
+let subjectsInfo = readJson(SUBJ_KEY, {});
+let subjOpen = null;
+
+// Из файла берутся только известные поля; ссылки — только Telegram и VK
+function cleanSubjects(data) {
+  if (!data || data.type !== 'subjects' || typeof data.subjects !== 'object') return null;
+  const str = (v, n = 120) => typeof v === 'string' ? v.trim().slice(0, n) : '';
+  const link = (v, host) => str(v).startsWith(`https://${host}/`) ? str(v) : '';
+  const out = {};
+  for (const name of Object.values(N)) {
+    const x = data.subjects[name];
+    if (!x || typeof x !== 'object') continue;
+    const teacher = t => t && str(t.name) ? { name: str(t.name), phone: str(t.phone, 30), tg: link(t.tg, 't.me'), vk: link(t.vk, 'vk.com') } : null;
+    out[name] = {
+      teachers: { lect: teacher(x.teachers && x.teachers.lect), prac: teacher(x.teachers && x.teachers.prac) },
+      makeups: (Array.isArray(x.makeups) ? x.makeups : []).filter(m => m && m.day >= 1 && m.day <= 6)
+        .map(m => ({ day: Math.floor(m.day), from: str(m.from, 5), to: str(m.to, 5), place: str(m.place, 60) })),
+      exam: x.exam && /^\d{4}-\d{2}-\d{2}$/.test(x.exam.date) ? { kind: str(x.exam.kind, 30) || 'Зачёт', date: x.exam.date } : null
+    };
+  }
+  return out;
+}
+
+const WEEKDAYS = ['', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+function examDays(name) {
+  const e = (subjectsInfo[name] || {}).exam;
+  return e ? Math.round((parseIsoDate(e.date) - parseIsoDate(toKey(msk()))) / 86400000) : null;
+}
+function examText(name) {
+  const d = examDays(name);
+  if (d === null || d < 0) return '';
+  const kind = subjectsInfo[name].exam.kind;
+  return d === 0 ? `${kind} сегодня` : `${kind} через ${d} ${pluralRu(d, 'день', 'дня', 'дней')}`;
+}
+function nextOfSubject(name) {
+  const now = Date.now();
+  let d = msk() > START ? msk() : new Date(START);
+  for (; d <= END; d.setDate(d.getDate() + 1))
+    for (const c of getClassesForDate(d))
+      if (c.name === name && c.type !== 'window' && moment(d, c.time.split('–')[1]) > now) return { date: new Date(d), c };
+  return null;
+}
+function barsHtml(name) {
+  return [['prac', 'Практики'], ['lect', 'Лекции']].map(([type, label]) => {
+    const p = progress(name, type);
+    return p ? `<div class="sb-bar ${type}"><span>${label}</span><span>${p.done} из ${p.total}</span><i><b style="width:${p.total ? p.done * 100 / p.total : 0}%"></b></i></div>` : '';
+  }).join('');
+}
+
+function absentListHtml(name) {
+  const list = listAttendanceByStatus('absent').filter(a => a.name === name).sort((a, b) => a.dateIso.localeCompare(b.dateIso));
+  return list.length
+    ? '<ul class="sb-hours sb-absent">' + list.map(a => `<li><b>${fmtIsoDate(a.dateIso)}</b><span>${escHtml(a.key.split('|')[1])}, ${a.key.endsWith('|lect') ? 'лекция' : 'практика'}</span></li>`).join('') + '</ul>'
+    : '<p class="meta sb-absent">Пропусков нет.</p>';
+}
+// Подсветить и показать нужный блок после перехода
+function showTarget(els) {
+  els.forEach(el => el.classList.add('sb-flash'));
+  setTimeout(() => els.forEach(el => el.classList.remove('sb-flash')), 2200);
+  if (els[0]) els[0].scrollIntoView({ block: 'center' });
+}
+
+function favButtonHtml(name) {
+  return `<button type="button" class="fav-btn" data-fav="${escHtml(name)}" aria-pressed="${favs.includes(name)}" aria-label="В избранное: ${escHtml(name)}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6-5.5-3-5.5 3 1.2-6L3.2 9.4l6.1-.8z"/></svg></button>`;
+}
+function renderSubjects() {
+  const box = $('subjects');
+  if (!box) return;
+  if (!subjOpen) {
+    const names = Object.values(N).sort((a, b) => favs.includes(b) - favs.includes(a));
+    box.innerHTML = '<h1 class="notes-title">Предметы</h1>' +
+      (names.some(n => (subjectsInfo[n] || {}).demo) ? '<p class="meta sb-demo">Тестовые данные: имена, контакты и даты вымышленные.</p>' : '') +
+      names.map(n => `<div class="sb-wrap"><button type="button" class="card sb-item" data-sb="${escHtml(n)}">` +
+        `<span class="sb-title">${escHtml(n)}</span>${barsHtml(n)}` +
+        `<span class="sb-foot"><span>Ср. балл: <b>${getSubjectAvg(n) || '—'}</b></span><span>${escHtml(examText(n))}</span></span></button>${favButtonHtml(n)}</div>`).join('') +
+      '<button type="button" class="btn-backup sb-wide" id="sbImport">Загрузить сведения о предметах</button>' +
+      '<input type="file" id="sbFile" accept=".json,application/json" hidden>';
+    return;
+  }
+  const name = subjOpen, info = subjectsInfo[name] || {}, st = getAllAttStats(name), next = nextOfSubject(name);
+  const open = makeups.filter(m => !m.done && m.subject === name).length;
+  const teachers = [['lect', 'Лекции'], ['prac', 'Практики']].map(([type, label]) => {
+    const t = info.teachers && info.teachers[type];
+    if (!t || !progress(name, type)) return '';
+    const demo = info.demo ? ' data-demo="1"' : '';
+    return `<div class="card sb-teacher"><small class="type-tag ${type}">${label}</small><b>${escHtml(t.name)}</b>` +
+      `<div class="sb-links">` +
+      (t.phone ? `<a href="tel:${escHtml(t.phone.replace(/[^+\d]/g, ''))}"${demo}>${escHtml(t.phone)}</a>` : '') +
+      (t.tg ? `<a href="${escHtml(t.tg)}" target="_blank" rel="noopener noreferrer"${demo}>Telegram</a>` : '') +
+      (t.vk ? `<a href="${escHtml(t.vk)}" target="_blank" rel="noopener noreferrer"${demo}>VK</a>` : '') + `</div></div>`;
+  }).join('');
+  const hours = (info.makeups || []).map(m => `<li><b>${WEEKDAYS[m.day]}</b><span>${escHtml(m.from)}–${escHtml(m.to)}, ${escHtml(m.place)}</span></li>`).join('');
+  const subjNotes = notes.filter(n => n.subject === name);
+  box.innerHTML = '<button type="button" class="btn-ghost" id="sbBack">← Все предметы</button>' +
+    `<div class="sb-head"><h1 class="notes-title">${escHtml(name)}</h1>${favButtonHtml(name)}</div>` +
+    (examText(name) ? `<p class="sb-exam">${escHtml(examText(name))} · ${fmtIsoDate(info.exam.date)}</p>` : '') +
+    (next ? `<h2>Ближайшая пара</h2><button type="button" class="card sb-link" data-act="cal"><span>${longDate(next.date)}, ${next.c.time} <span class="type-tag ${next.c.type}">${next.c.type === 'lect' ? 'Лекция' : 'Практика'}</span></span><span aria-hidden="true">›</span></button>` : '') +
+    `<h2>Успеваемость</h2><div class="card">${barsHtml(name)}<div class="sb-stats"><button type="button" data-act="diary"><b>${getSubjectAvg(name) || '—'}</b>ср. балл ›</button><button type="button" data-act="absent" aria-expanded="false" aria-controls="sbAbsent"><b>${st.absent}</b>пропуски ▾</button><button type="button" data-act="mu"><b>${open}</b>отработки ›</button></div>` +
+    `<div id="sbAbsent" hidden>${absentListHtml(name)}</div></div>` +
+    (teachers ? `<h2>Преподаватели</h2>${teachers}` : '') +
+    (hours ? `<h2>Приём отработок</h2><ul class="card sb-hours">${hours}</ul>` : '') +
+    `<h2>Заметки</h2>${renderNoteCardsHtml(subjNotes)}`;
+}
+function openSubject(name) {
+  openPanel(2);
+  subjOpen = name;
+  renderSubjects();
+  scrollTo(0, 0);
+}
+
+$('subjects').addEventListener('click', e => {
+  const demo = e.target.closest('[data-demo]');
+  if (demo) { e.preventDefault(); showToast('Это вымышленный контакт'); return; }
+  const card = e.target.closest('[data-sb]');
+  if (card) { openSubject(card.dataset.sb); return; }
+  if (e.target.closest('#sbBack')) { subjOpen = null; renderSubjects(); scrollTo(0, 0); return; }
+  if (e.target.closest('#sbImport')) { $('sbFile').click(); return; }
+  const act = e.target.closest('[data-act]');
+  if (!act) return;
+  const name = subjOpen;
+  if (act.dataset.act === 'absent') {
+    const open = $('sbAbsent').hidden;
+    $('sbAbsent').hidden = !open;
+    act.setAttribute('aria-expanded', open);
+  }
+  if (act.dataset.act === 'diary') {
+    openPanel(3);
+    showTarget([...document.querySelectorAll('#diary .grade-card')].filter(c => c.querySelector('.grade-sub-name').textContent === name));
+  }
+  if (act.dataset.act === 'mu') {
+    openPanel(4);
+    $('muFold').open = true;
+    const mine = [...document.querySelectorAll('#muList .makeup-card')].filter(c => c.querySelector('.makeup-title').textContent.startsWith(name));
+    showTarget(mine.length ? mine : [$('muFold')]);
+  }
+  if (act.dataset.act === 'cal') {
+    const next = nextOfSubject(name);
+    subject = name;
+    $('filter').value = name;
+    if (next) { selected = next.date; view = new Date(next.date.getFullYear(), next.date.getMonth(), 1); }
+    openPanel(1);
+    updateFilterChip();
+    renderCalendar();
+    renderDetail();
+  }
+});
+$('subjects').addEventListener('change', e => {
+  if (e.target.id === 'sbFile') {
+    const file = e.target.files[0];
+    if (!file) return;
+    file.text().then(text => {
+      let clean = null;
+      try { clean = cleanSubjects(JSON.parse(text)); } catch {}
+      if (!clean || !Object.keys(clean).length) { showToast('Это не файл со сведениями о предметах'); return; }
+      writeJson(SUBJ_KEY, { ...readJson(SUBJ_KEY, {}), ...clean });
+      subjectsInfo = { ...subjectsInfo, ...clean };
+      renderSubjects();
+      renderNext();
+      renderExamReminder();
+      showToast(`Обновлено предметов: ${Object.keys(clean).length}`);
+    });
+    return;
+  }
+});
+
+// Нажатие на название пары открывает предмет
+document.addEventListener('click', e => {
+  const b = e.target.closest('.item[data-ak] > b, #nextClass > b');
+  if (b && $('classMenu').hidden && Object.values(N).includes(b.textContent)) { openSubject(b.textContent); return; }
+  const r = e.target.closest('[data-exam]');
+  if (r) openSubject(r.dataset.exam);
+});
+
+// Напоминание на «Сегодня» за две недели до зачёта или экзамена
+function renderExamReminder() {
+  const soon = Object.values(N).filter(n => { const d = examDays(n); return d !== null && d >= 0 && d <= 14; }).sort((a, b) => examDays(a) - examDays(b));
+  $('examReminder').innerHTML = soon.map(n => `<button type="button" class="card sb-item" data-exam="${escHtml(n)}"><span class="sb-exam">${escHtml(examText(n))}</span><span class="sb-title">${escHtml(n)}</span></button>`).join('');
+}
+
+// После пропуска предлагаем ближайший день приёма
+function suggestMakeup(key) {
+  const [iso, , name] = key.split('|');
+  const slots = (subjectsInfo[name] || {}).makeups || [];
+  if (!slots.length || findMakeupForAbsent(key)) return;
+  let d = parseIsoDate(iso > toKey(msk()) ? iso : toKey(msk()));
+  for (let i = 0; i < 30; i++) {
+    d.setDate(d.getDate() + 1);
+    const slot = slots.find(s => s.day === d.getDay());
+    if (!slot || dateInList(d, holidays)) continue;
+    const date = toKey(d);
+    $('muSuggestText').textContent = `Отработка по предмету «${name}»: ${longDate(d)}, ${slot.from}–${slot.to}, ${slot.place}`;
+    $('muSuggest').hidden = false;
+    $('muSuggestOk').onclick = () => {
+      $('muSuggest').hidden = true;
+      addMakeup(name, date, `${slot.from}–${slot.to}, ${slot.place}`, key);
+      showToast('Отработка назначена');
+    };
+    return;
+  }
+}
+$('muSuggestNo').onclick = () => { $('muSuggest').hidden = true; };
+
 // ---------- Сегодня ----------
 const span = ms => {
   const t = Math.ceil(ms / 60000), d = Math.floor(t / 1440), h = Math.floor(t % 1440 / 60);
@@ -2900,25 +3388,17 @@ function renderNext() {
     return;
   }
   const live = now >= n.from;
-  const ak = attKey(n.date, n.c);
-  const cur = attendance[ak] || '';
+  // Коротко для верхней плашки: когда пара и сколько до неё
+  const days = Math.round((parseIsoDate(toKey(n.date)) - parseIsoDate(toKey(today))) / 86400000);
+  const date = n.date.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\.$/, '');
+  const when = live ? `Идёт · ещё ${span(n.to - now)}`
+    : days === 0 ? `Сегодня · через ${span(n.from - now)}`
+    : days === 1 ? `Завтра · ${date}`
+    : `${date} · через ${days} дн.`;
   $('nextClass').innerHTML =
-    `<span class="badge">${live ? 'Сейчас идёт' : 'Ближайшая пара'} · ${longDate(n.date)}</span>` +
+    `<span class="badge">${when}</span>` +
     `<b>${escHtml(n.c.name)}</b>` +
-    `<div class="next-meta"><span>${n.a}–${n.b}</span><span>·</span><span>${typeName[n.c.type]}</span></div>` +
-    `<div class="prog">${progressHtml(n.c.name)}</div>` +
-    `<div class="left">${live ? 'До конца ' + span(n.to - now) : 'Через ' + span(n.from - now)}</div>` +
-    (n.c.type !== 'window' ? (() => {
-      const k = escHtml(ak);
-      const showMakeup = cur === 'absent' || cur === 'makeup';
-      let h = `<div class="next-att-row att-bar">` +
-        `<button type="button" class="att-btn${cur === 'present' ? ' active' : ''}" data-ak="${k}" data-st="present">Был</button>` +
-        `<button type="button" class="att-btn${cur === 'absent' ? ' active' : ''}" data-ak="${k}" data-st="absent">Пропуск</button>`;
-      if (showMakeup) {
-        h += `<button type="button" class="att-btn makeup-reveal${cur === 'makeup' ? ' active' : ''}" data-ak="${k}" data-st="makeup">Отработано</button>`;
-      }
-      return h + `</div>`;
-    })() : '');
+    `<div class="next-meta"><span>${n.a}–${n.b}</span><span>·</span><span>${typeName[n.c.type]}</span></div>`;
   $('dayTitle').textContent = sameDay(n.date, today) ? 'Всё расписание на сегодня' : 'Весь этот день';
   $('dayList').innerHTML = rows(getClassesForDate(n.date), n.date);
 }
@@ -2972,10 +3452,9 @@ function renderCalendar() {
     if (d.getDay() === 0) continue;
     const day = new Date(d), list = getClassesForDate(day), b = document.createElement('button'), inside = day.getMonth() === m;
     const count = list.filter(c => c.type !== 'window').length;
-    b.className = 'day' + (inside ? '' : ' other-month') + (sameDay(day, msk()) ? ' today' : '') + (sameDay(day, selected) ? ' selected' : '') + (count ? '' : ' free') + (feastOn(day) ? ' feast' : '');
+    b.className = 'day' + (inside ? '' : ' other-month') + (sameDay(day, msk()) ? ' today' : '') + (sameDay(day, selected) ? ' selected' : '') + (count ? '' : ' free') + (markedDays[toKey(day)] ? ' marked' : '');
     b.innerHTML = `${day.getDate()}<span class="dots">${buildDayMarksHtml(day, list)}</span>`;
-    b.setAttribute('aria-label', `${fmtDate(day)}, занятий: ${count}${feastOn(day) ? ', ' + feastOn(day) : ''}`);
-    b.title = feastOn(day);
+    b.setAttribute('aria-label', `${fmtDate(day)}, занятий: ${count}`);
     b.dataset.date = toKey(day);
     b.onclick = () => {
       selected = day;
@@ -3014,10 +3493,27 @@ function renderCalendar() {
 function renderDetail() {
   const d = selected, list = getClassesForDate(d), inside = isBetween(d, START, END);
   $('detail').innerHTML = `<h2>${longDate(d)}</h2>` +
-    (feastOn(d) ? `<p class="feast-note">${feastOn(d)}</p>` : '') +
     (list.length ? rows(list, d, subject) : `<div class="card meta">${!inside ? 'Дата вне семестра.' : dateInList(d, holidays) ? 'Праздничный день, занятий нет.' : 'Занятий нет.'}</div>`);
 }
 
+const taskLines = n => String(n.text || '').split('\n').map(t => t.trim()).filter(Boolean);
+function taskListHtml(n) {
+  return '<div class="task-list">' + taskLines(n).map((t, i) =>
+    `<label class="task"><input type="checkbox" data-task="${escHtml(n.id)}" data-line="${i}"${(n.done || []).includes(t) ? ' checked' : ''}><span>${escHtml(t)}</span></label>`).join('') + '</div>';
+}
+document.addEventListener('change', e => {
+  const box = e.target.closest('[data-task]');
+  if (!box) return;
+  const n = notes.find(x => x.id === box.dataset.task);
+  if (!n) return;
+  const line = taskLines(n)[Number(box.dataset.line)];
+  n.done = box.checked ? [...(n.done || []), line] : (n.done || []).filter(t => t !== line);
+  saveNotes();
+  renderCalNotes();
+  renderProfile();
+  if (currentPanel === 4) renderMakeups();
+  if (currentPanel === 2) renderSubjects();
+});
 function renderNoteCardsHtml(items) {
   if (!items.length) return '<p class="meta" style="margin:8px 0 0;text-align:center">Заметок пока нет</p>';
   return '<div class="note-list">' + items.map(n => {
@@ -3026,7 +3522,7 @@ function renderNoteCardsHtml(items) {
     return `<div class="note-card c-${col}">` +
     `<div class="note-card-main">` +
     `<div class="note-card-head">${subj}<span class="note-date">${fmtIsoDate(n.date)}</span></div>` +
-    `<div class="note-text">${escHtml(n.text)}</div>` +
+    (n.list ? taskListHtml(n) : `<div class="note-text">${escHtml(n.text)}</div>`) +
     `</div>` +
     `<div class="note-actions">` +
     `<button type="button" class="note-edit note-share" data-share="${n.id}" aria-label="Отправить заметку"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg></button>` +
@@ -3090,7 +3586,8 @@ function openQuickDay(day) {
   $('quickDayTitle').textContent = longDate(day);
   const list = getClassesForDate(day);
   const count = list.filter(c => c.type !== 'window').length;
-  $('quickDayMeta').textContent = count ? `${count} занят.` : 'Занятий нет';
+  $('quickDayMeta').textContent = count ? `${count} ${pluralRu(count, 'пара', 'пары', 'пар')}` : 'Занятий нет';
+  updateMarkButton();
   $('quickDayModal').classList.add('open');
 }
 function closeQuickDay() {
@@ -3099,6 +3596,22 @@ function closeQuickDay() {
 }
 $('closeQuickDayBtn').onclick = closeQuickDay;
 $('quickDayModal').onclick = e => { if (e.target === $('quickDayModal')) closeQuickDay(); };
+// ---------- Отмеченные даты ----------
+function updateMarkButton() {
+  const on = !!markedDays[toKey(quickDayDate)];
+  $('quickMarkBtn').classList.toggle('active', on);
+  $('quickMarkBtn').setAttribute('aria-pressed', on);
+  $('quickMarkBtn').querySelector('.day-tile-label').textContent = on ? 'Снять отметку' : 'Отметить';
+}
+$('quickMarkBtn').onclick = () => {
+  if (!quickDayDate) return;
+  const key = toKey(quickDayDate);
+  if (markedDays[key]) delete markedDays[key]; else markedDays[key] = true;
+  saveMarkedDays();
+  closeQuickDay();
+  renderCalendar();
+  renderMakeups();
+};
 $('quickNoteBtn').onclick = () => {
   const d = quickDayDate;
   closeQuickDay();
@@ -3135,44 +3648,6 @@ const SUB = [
   ['pe', '', 4, '8 × 2 ч; элективы 21 × 2 ч']
 ];
 
-function renderSubjects() {
-  const el = $('subjects');
-  const cards = SUB.map(([key, exam, weeks, hours]) => {
-    const name = N[key];
-    const st = getAllAttStats(name);
-    const pct = getAttendancePercent(name);
-    const pPrac = progress(name, 'prac');
-    const pLect = progress(name, 'lect');
-    const avg = getSubjectAvg(name);
-    const progParts = [
-      pPrac ? `практ. ${pPrac.done}/${pPrac.total}` : '',
-      pLect ? `лекц. ${pLect.done}/${pLect.total}` : ''
-    ].filter(Boolean).join(' · ');
-    return `<div class="subj-card" data-subj="${escHtml(name)}">` +
-      `<div class="subj-card-top">` +
-      `<span class="subj-name">${escHtml(name)}</span>` +
-      (exam ? `<span class="subj-exam">${escHtml(exam)}</span>` : '') +
-      `</div>` +
-      `<div class="subj-meta">${hours}${weeks !== '' && weeks !== 'не заявлены' ? ` · ~${weeks} нед.` : ''}${progParts ? ' · ' + progParts : ''}</div>` +
-      `<div class="profile-pills" style="margin-top:8px">` +
-      `<span class="stat-pill ok">Был: ${st.present}</span>` +
-      `<span class="stat-pill danger">Пропуск: ${st.absent}</span>` +
-      (pct !== null ? `<span class="stat-pill">${pct}%</span>` : '') +
-      (avg ? `<span class="stat-pill">Ср: ${avg}</span>` : '') +
-      `</div>` +
-      (pPrac || pLect ? `<div class="subj-prog prog">${progressHtml(name)}</div>` : '') +
-      `</div>`;
-  }).join('');
-  el.innerHTML =
-    `<div class="subj-wip-wrap">` +
-    `<div class="subj-wip-overlay">` +
-    `<div class="wip-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg></div>` +
-    `<div class="wip-title">В разработке</div>` +
-    `<div class="wip-sub">Раздел предметов скоро будет доступен. Пока данные видны только под ширмой.</div>` +
-    `</div>` +
-    `<div class="subj-wip-content"><h2 style="margin-top:0">Предметы семестра</h2>${cards}</div>` +
-    `</div>`;
-}
 
 // ---------- Прогресс по предмету ----------
 const sessions = {};
@@ -3201,23 +3676,7 @@ function renderProgress() {
 
 // ---------- Дневник ----------
 function renderDiary() {
-  const totalGrades = grades.length;
-  const avgs = Object.values(N).map(n => getSubjectAvg(n)).filter(Boolean).map(Number);
-  const overallAvg = avgs.length ? (avgs.reduce((a, b) => a + b, 0) / avgs.length).toFixed(2) : null;
-  const withGrades = Object.values(N).filter(n => grades.some(g => g.subject === n)).length;
-
-  $('diarySummary').innerHTML =
-    `<div class="diary-summary">` +
-    `<div class="chip-card stat-compact ok"><div class="chip-title">Оценок</div><div class="chip-val">${totalGrades}</div></div>` +
-    `<div class="chip-card stat-compact"><div class="chip-title">Ср. балл</div><div class="chip-val">${overallAvg || '—'}</div></div>` +
-    `<div class="chip-card stat-compact"><div class="chip-title">Предметов</div><div class="chip-val">${withGrades}/${Object.keys(N).length}</div></div>` +
-    `</div>` +
-    `<div style="margin-bottom:12px"><button type="button" class="btn-primary" id="diaryAddGrade" style="width:100%">+ Добавить оценку</button></div>`;
-
-  const addBtn = $('diaryAddGrade');
-  if (addBtn) addBtn.onclick = () => openGradeModal(null);
-
-  $('diaryGrades').innerHTML = '<div class="grades-grid">' + Object.values(N).map(name => {
+  $('diaryGrades').innerHTML = '<div class="grades-grid">' + Object.values(N).sort((a, b) => favs.includes(b) - favs.includes(a)).map(name => {
     const subGrades = grades
       .filter(g => g.subject === name)
       .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
@@ -3233,6 +3692,7 @@ function renderDiary() {
     }).join('');
     return `<div class="grade-card">` +
       `<div class="grade-card-top">` +
+      `<button type="button" class="fav-btn" data-fav="${safeName}" aria-pressed="${favs.includes(name)}" aria-label="В избранное: ${safeName}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6-5.5-3-5.5 3 1.2-6L3.2 9.4l6.1-.8z"/></svg></button>` +
       `<span class="grade-sub-name">${safeName}</span>` +
       `<span class="grade-avg${avg ? '' : ' empty'}">${avg ? 'Ср. балл: ' + avg : 'Нет оценок'}</span>` +
       `</div>` +
@@ -3243,6 +3703,7 @@ function renderDiary() {
 }
 
 // ---------- Отработки (вкладка) ----------
+let muPlus = null;
 function renderMakeups() {
   if (!$('muCal')) return;
   const y = view.getFullYear(), m = view.getMonth();
@@ -3256,11 +3717,24 @@ function renderMakeups() {
     const list = getClassesForDate(day);
     const count = list.filter(c => c.type !== 'window').length;
     const b = document.createElement('button');
-    b.className = 'day' + (inside ? '' : ' other-month') + (sameDay(day, msk()) ? ' today' : '') + (sameDay(day, selected) ? ' selected' : '') + (count ? '' : ' free') + (feastOn(day) ? ' feast' : '');
+    b.className = 'day' + (inside ? '' : ' other-month') + (sameDay(day, msk()) ? ' today' : '') + (sameDay(day, selected) ? ' selected' : '') + (count ? '' : ' free') + (markedDays[toKey(day)] ? ' marked' : '');
     b.innerHTML = `${day.getDate()}<span class="dots">${buildDayMarksHtml(day, list)}</span>`;
-    b.setAttribute('aria-label', `${fmtDate(day)}, занятий: ${count}${feastOn(day) ? ', ' + feastOn(day) : ''}`);
-    b.title = feastOn(day);
+    b.setAttribute('aria-label', `${fmtDate(day)}, занятий: ${count}`);
+    const plusHere = muPlus === toKey(day);
+    if (plusHere) {
+      b.insertAdjacentHTML('beforeend', '<span class="mu-plus" aria-hidden="true">+</span>');
+      b.setAttribute('aria-label', `${fmtDate(day)}: назначить отработку`);
+    }
+    let lpFired = false;
     b.onclick = () => {
+      if (lpFired) { lpFired = false; return; }
+      if (plusHere) {
+        muPlus = null;
+        renderMakeups();
+        openMakeupModal(null, { date: toKey(day) });
+        return;
+      }
+      muPlus = toKey(day);
       selected = day;
       if (!inside) view = new Date(day.getFullYear(), day.getMonth(), 1);
       renderMakeups();
@@ -3268,8 +3742,11 @@ function renderMakeups() {
     };
     let lpTimer = null;
     const startLp = () => {
+      lpFired = false;
+      clearTimeout(lpTimer);
       lpTimer = setTimeout(() => {
         lpTimer = null;
+        lpFired = true;
         b.classList.add('longpress-active');
         haptic(20);
         openQuickDay(day);
@@ -3286,19 +3763,14 @@ function renderMakeups() {
     cal.append(b);
   }
 
-  const dayList = makeups.filter(mu => mu.date === toKey(selected));
-  const classes = getClassesForDate(selected).filter(c => c.type !== 'window');
-  let detailHtml = `<h2>${longDate(selected)}</h2>`;
-  if (feastOn(selected)) detailHtml += `<p class="feast-note">${feastOn(selected)}</p>`;
-  if (classes.length) {
-    detailHtml += '<div class="meta" style="margin-bottom:8px">' + classes.map(c => `${c.time} · ${escHtml(c.name)}`).join('<br>') + '</div>';
-  }
-  if (!dayList.length) {
-    detailHtml += `<div class="empty-state"><div class="empty-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><p>На этот день отработок нет.</p><button type="button" class="btn-primary mu-assign-day">Назначить на этот день</button></div>`;
-  } else {
-    detailHtml += '<div class="makeup-list">' + dayList.map(mu => makeupCardHtml(mu)).join('') + '</div>';
-  }
-  $('muDetail').innerHTML = detailHtml;
+  const key = toKey(selected);
+  const dayList = makeups.filter(mu => mu.date === key);
+  const dayClasses = getClassesForDate(selected);
+  const dayNotes = notes.filter(n => n.date === key);
+  $('muDetail').innerHTML = `<h2>${longDate(selected)}</h2>` +
+    (dayList.length ? '<div class="makeup-list" style="margin-bottom:10px">' + dayList.map(makeupCardHtml).join('') + '</div>' : '') +
+    (dayClasses.length ? rows(dayClasses, selected) : `<div class="card meta">${!isBetween(selected, START, END) ? 'Дата вне семестра.' : dateInList(selected, holidays) ? 'Праздничный день, занятий нет.' : 'Занятий нет.'}</div>`) +
+    (dayNotes.length ? renderNoteCardsHtml(dayNotes) : '');
 
   const pending = makeups.filter(m => !m.done);
   const done = makeups.filter(m => m.done);
@@ -3307,9 +3779,7 @@ function renderMakeups() {
     ? '<div class="makeup-list">' + sorted.map(makeupCardHtml).join('') + '</div>'
     : '<div class="empty-state"><div class="empty-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><p>Пока нет назначенных отработок.</p></div>';
 
-  $('muDetail').querySelectorAll('.mu-assign-day').forEach(btn => {
-    btn.onclick = () => openMakeupModal(null, { date: toKey(selected) });
-  });
+  $('muFoldMeta').textContent = pending.length ? `открытых: ${pending.length}` : sorted.length ? 'все выполнены' : 'пока нет';
   bindMakeupCards($('muDetail'));
   bindMakeupCards($('muList'));
 }
@@ -3525,6 +3995,7 @@ function renderProfileStatDetail() {
   bindMakeupCards(el);
 }
 
+let noteColorFilter = '';
 function renderProfile() {
   const s = getAllAttStats();
   const pct = getAttendancePercent();
@@ -3607,6 +4078,7 @@ function renderProfile() {
   const query = $('noteSearch').value.trim().toLowerCase();
   const filteredNotes = notes.filter(n => {
     if (query && !n.text.toLowerCase().includes(query)) return false;
+    if (noteColorFilter && n.color !== noteColorFilter) return false;
     if (subFilter === '__none__' && n.subject) return false;
     if (subFilter && subFilter !== '__none__' && n.subject !== subFilter) return false;
     if (dateFilter === 'with-date' && !n.date) return false;
@@ -3619,8 +4091,6 @@ function renderProfile() {
   $('shareAllNotes').hidden = !notes.length;
 
 
-  const addBtn = $('profileAddNoteBtn');
-  if (addBtn) addBtn.onclick = () => openNoteModal(null);
 }
 
 // ---------- Экспорт в PDF (оффлайн Canvas) ----------
@@ -3858,21 +4328,6 @@ function downloadOfflinePdf() {
   saveFile(blob, `otchet-${toKey(msk())}.pdf`);
 }
 
-// ---------- Праздники ----------
-const FEASTS = {
-  '01-01': 'Новый год', '01-07': 'Рождество Христово', '01-25': 'Татьянин день, День студента',
-  '02-08': 'День российской науки', '02-14': 'День всех влюблённых', '02-23': 'День защитника Отечества',
-  '03-08': 'Международный женский день', '04-01': 'День смеха', '04-07': 'Всемирный день здоровья',
-  '04-12': 'День космонавтики', '05-01': 'Праздник Весны и Труда', '05-02': 'Пасха',
-  '05-09': 'День Победы', '05-12': 'Международный день медицинской сестры', '06-01': 'День защиты детей',
-  '06-06': 'День русского языка', '06-12': 'День России'
-};
-const feastOn = d => {
-  const key = toKey(d).slice(5);
-  // Пасха переходящая: дата указана только для 2027 года
-  if (key === '05-02' && d.getFullYear() !== 2027) return '';
-  return FEASTS[key] || '';
-};
 // ---------- Экспорт календаря (.ics) ----------
 function exportCalendarIcs() {
   const esc = v => String(v).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
@@ -3939,6 +4394,10 @@ function exportBackupJson() {
     notes,
     grades,
     makeups,
+    markedDays,
+    gender,
+    group,
+    favs,
     userName,
     theme: root.dataset.theme || 'dark'
   };
@@ -3958,7 +4417,8 @@ function normalizeImportedNotes(rawNotes) {
     const date = typeof item.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.date) ? item.date : '';
     const id = typeof item.id === 'string' && item.id ? item.id : (String(Date.now()) + '_' + Math.random().toString(36).slice(2, 7));
     const color = NOTE_COLORS.includes(item.color) ? item.color : 'coral';
-    cleaned.push({ id, subject: subj, date, text, color });
+    const done = Array.isArray(item.done) ? item.done.filter(t => typeof t === 'string') : [];
+    cleaned.push({ id, subject: subj, date, text, color, list: item.list === true, done });
   }
   return cleaned;
 }
@@ -4003,6 +4463,16 @@ $('backupFileInput').onchange = e => {
         makeups = data.makeups.filter(m => m && typeof m === 'object' && m.subject);
         saveMakeups();
       }
+      if (data.markedDays && typeof data.markedDays === 'object') {
+        markedDays = Object.fromEntries(Object.keys(data.markedDays).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).map(k => [k, true]));
+        saveMarkedDays();
+      }
+      if (data.gender === 'm' || data.gender === 'f') setGender(data.gender);
+      if (data.group === '119' || data.group === '120') setGroup(data.group);
+      if (Array.isArray(data.favs)) {
+        favs = data.favs.filter(x => typeof x === 'string');
+        try { localStorage.setItem(FAVS_KEY, JSON.stringify(favs)); } catch {}
+      }
       if (THEMES.includes(data.theme)) {
         localStorage.setItem(THEME_KEY, data.theme);
         applyTheme(data.theme);
@@ -4032,6 +4502,13 @@ $('profileNoteSubject').innerHTML = '<option value="">Все предметы</o
 $('profileNoteSubject').onchange = () => renderProfile();
 $('profileNoteDateFilter').onchange = () => renderProfile();
 $('noteSearch').oninput = () => renderProfile();
+document.querySelectorAll('[data-note-filter]').forEach(btn => {
+  btn.onclick = () => {
+    noteColorFilter = btn.dataset.noteFilter;
+    document.querySelectorAll('[data-note-filter]').forEach(x => x.setAttribute('aria-pressed', x === btn));
+    renderProfile();
+  };
+});
 
 // ---------- Модалка заметок ----------
 const modal = $('noteModal');
@@ -4050,6 +4527,13 @@ document.querySelectorAll('#noteColorGroup .note-color-btn').forEach(btn => {
   btn.onclick = () => setNoteColorActive(btn.dataset.color);
 });
 
+function setNoteListMode(on) {
+  $('noteIsList').checked = on;
+  $('noteTextLabel').textContent = on ? 'Задачи, каждая с новой строки' : 'Заметка';
+  $('noteText').placeholder = on ? 'Взять халат\nРаспечатать методичку' : 'Например: сдать препарат, взять методичку...';
+}
+$('noteIsList').onchange = e => setNoteListMode(e.target.checked);
+
 function openNoteModal(editId = null, presetSubject = '', presetDate = '') {
   editingNoteId = editId;
   if (editId) {
@@ -4059,12 +4543,14 @@ function openNoteModal(editId = null, presetSubject = '', presetDate = '') {
     noteSubjectSel.value = n.subject || '';
     $('noteDate').value = n.date || '';
     $('noteText').value = n.text;
+    setNoteListMode(!!n.list);
     setNoteColorActive(n.color || 'coral');
   } else {
     $('noteModalTitle').textContent = 'Новая заметка';
     noteSubjectSel.value = presetSubject || '';
     $('noteDate').value = presetDate || toKey(selected);
     $('noteText').value = '';
+    setNoteListMode(false);
     setNoteColorActive('coral');
   }
   modal.classList.add('open');
@@ -4116,7 +4602,7 @@ document.querySelectorAll('#gradeValGroup .grade-val-btn').forEach(btn => {
   };
 });
 
-function openGradeModal(editId = null, presetSubject = '') {
+function openGradeModal(editId = null, presetSubject = '', presetDate = '') {
   editingGradeId = editId;
   if (editId) {
     const g = grades.find(x => x.id === editId);
@@ -4133,7 +4619,7 @@ function openGradeModal(editId = null, presetSubject = '') {
     $('gradeModalTitle').textContent = 'Новая оценка';
     if (presetSubject) gSubjectSel.value = presetSubject;
     setGradeValActive('5');
-    $('gradeDate').value = toKey(msk());
+    $('gradeDate').value = presetDate || toKey(msk());
     $('gradeComment').value = '';
     $('deleteGradeBtn').style.display = 'none';
     $('gradeQuickHint').textContent = '(тап по оценке сохраняет сразу)';
@@ -4180,42 +4666,42 @@ const SECTION_OB = {
   0: {
     key: 'today',
     title: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Сегодня',
-    body: '<ul class="ob-list"><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Ближайшая пара</b>С таймером до начала</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span><b>Был или Пропуск</b>После пропуска можно назначить отработку</span></li></ul>'
+    body: '<ul class="ob-list"><li><span><b>Ближайшая пара</b>Время до неё в верхней плашке</span></li><li><span><b>Был или пропуск</b>После пропуска предложим день отработки</span></li><li><span><b>Удерживайте пару</b>Оценка или заметка</span></li><li><span><b>Нажмите на название</b>Откроется страница предмета</span></li></ul>'
   },
   1: {
     key: 'calendar',
     title: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Календарь',
-    body: '<ul class="ob-list"><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Нажмите на дату</b>Откроются пары этого дня</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg></span><span><b>Удерживайте дату</b>Добавить заметку или отработку</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg></span><span><b>Выберите предмет сверху</b>Его дни подсветятся</span></li></ul>'
+    body: '<ul class="ob-list"><li><span><b>Нажмите на дату</b>Откроются пары этого дня</span></li><li><span><b>Удерживайте дату</b>Отметить, заметка или отработка</span></li><li><span><b>Фильтр сверху</b>Подсветит дни выбранного предмета</span></li><li><span><b>Кнопка «Поделиться»</b>Расписание в календарь телефона</span></li></ul>'
   },
   2: {
     key: 'subjects',
     title: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg> Предметы',
-    body: '<ul class="ob-list"><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg></span><span><b>Сводка по курсам</b>Часы, прогресс и посещаемость</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Раздел в разработке</b>Пока он закрыт заглушкой</span></li></ul>'
+    body: '<ul class="ob-list"><li><span><b>Откройте предмет</b>Преподаватели, отработки, заметки</span></li><li><span><b>Нажимайте на блоки</b>Пара, балл, пропуски и отработки открывают подробности</span></li></ul>'
   },
   3: {
     key: 'diary',
     title: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 18h14M9 8h5"/></svg> Дневник',
-    body: '<ul class="ob-list"><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg></span><span><b>Добавляйте оценки</b>Нажмите «+ Оценка» у предмета</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 18h14M9 8h5"/></svg></span><span><b>Следите за баллом</b>Средний считается сам</span></li></ul>'
+    body: '<ul class="ob-list"><li><span><b>Звёздочка</b>Поднимет предмет в начало списка</span></li><li><span><b>Плюс справа внизу</b>Добавит оценку</span></li></ul>'
   },
   4: {
     key: 'makeups',
     title: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg> Отработки',
-    body: '<ul class="ob-list"><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span><b>Назначьте отработку</b>Кнопкой сверху или долгим нажатием на дату</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Отметьте «Сделано»</b>Связанный пропуск закроется</span></li></ul>'
+    body: '<ul class="ob-list"><li><span><b>Нажмите на дату, затем на плюс</b>Назначите отработку</span></li><li><span><b>Все отработки</b>Свёрнутый список в самом низу</span></li></ul>'
   },
   6: {
     key: 'notes',
     title: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg> Заметки',
-    body: '<ul class="ob-list"><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg></span><span><b>Записывайте</b>Предмет и дата по желанию. С датой заметка видна в календаре</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg></span><span><b>Отправляйте</b>Значок на карточке открывает «Поделиться»</span></li></ul>'
+    body: '<ul class="ob-list"><li><span><b>Плюс справа внизу</b>Новая заметка</span></li><li><span><b>Цветные кружки</b>Заметки только одного цвета</span></li></ul>'
   },
   5: {
     key: 'profile',
     title: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> Профиль',
-    body: '<ul class="ob-list"><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span><b>Статистика</b>Нажмите на плашку, чтобы увидеть детали</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 18h14M9 8h5"/></svg></span><span><b>Бэкап и PDF</b>В разделе «Данные и бэкап»</span></li></ul>'
+    body: '<ul class="ob-list"><li><span><b>О себе</b>Имя, группа и пол</span></li><li><span><b>Значок кольца</b>Инфографика посещаемости</span></li><li><span><b>Данные и бэкап</b>Сохранение и PDF-отчёт</span></li></ul>'
   }
 };
 
 function sectionObKey(key) {
-  return 'tt119120_ob_section_' + key;
+  return 'tt119120_ob_section2_' + key;
 }
 
 function showSectionOnboarding(panelIdx) {
@@ -4255,9 +4741,13 @@ const openPanel = (panelIdx, navIdx = null) => {
     x.classList.toggle('active', !isMore && j === currentNav);
   });
   panels.forEach((p, j) => p.classList.toggle('active', j === panelIdx));
+  $('gradeFab').hidden = panelIdx !== 3;
+  $('muFab').hidden = panelIdx !== 4;
+  $('noteFab').hidden = panelIdx !== 6;
+  muPlus = null;
   try { localStorage.setItem(TAB_KEY, String(panelIdx)); } catch {}
   scrollTo(0, 0);
-  if (panelIdx === 2) renderSubjects();
+  if (panelIdx === 2) { subjOpen = null; renderSubjects(); }
   if (panelIdx === 3) renderDiary();
   if (panelIdx === 4) renderMakeups();
   if (panelIdx === 6) renderProfile();
@@ -4420,11 +4910,11 @@ function openOnboarding() {
 let holdTimer = null;
 function resetPractice() {
   $('obBubbles').classList.remove('show');
-  $('obPracticeText').innerHTML = '<b>Секрет кнопки «Ещё»:</b> нажмите и удерживайте её. Попробуйте:';
+  $('obPracticeText').textContent = 'Попробуй зажать кнопку «Ещё»';
 }
 function practiceDone() {
   $('obBubbles').classList.add('show');
-  $('obPracticeText').innerHTML = '<b>Получилось!</b> Так же работает кнопка внизу экрана.';
+  $('obPracticeText').textContent = 'Получилось!';
   haptic(20);
 }
 (function initPractice() {
@@ -4455,7 +4945,6 @@ $('obSkip').onclick = () => {
   setTimeout(showHoldHint, 600);
 };
 $('obName').onkeydown = e => { if (e.key === 'Enter') showObStep(1); };
-$('replayOb').onclick = () => { closeMoreSheet(); openOnboarding(); };
 
 function afterSplash() {
   if (!seen(OB_KEY)) openOnboarding();
@@ -4530,7 +5019,7 @@ if (nameInp) {
 
 // Отработки: модалка и навигация календаря
 $('makeupSubject').innerHTML = Object.values(N).map(n => `<option value="${escHtml(n)}">${escHtml(n)}</option>`).join('');
-$('assignMakeupBtn').onclick = () => openMakeupModal(null, { date: toKey(selected) });
+$('muFab').onclick = () => openMakeupModal(null, { date: toKey(selected) });
 $('closeMakeupBtn').onclick = closeMakeupModal;
 $('cancelMakeupBtn').onclick = closeMakeupModal;
 $('makeupModal').onclick = e => { if (e.target === $('makeupModal')) closeMakeupModal(); };
@@ -4602,7 +5091,7 @@ $('todayBtn').onclick = () => {
   renderCalNotes();
 };
 
-const tick = () => { renderNext(); renderProgress(); renderGreeting(); checkBackupReminder(); };
+const tick = () => { renderNext(); renderProgress(); renderGreeting(); checkBackupReminder(); renderExamReminder(); };
 tick();
 renderGreeting();
 renderCalendar();
