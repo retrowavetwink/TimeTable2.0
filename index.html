@@ -1940,6 +1940,26 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
 #splash.up .splash-box { top: 18%; transform: translateY(0); }
 #splash.up #splashInfo { opacity: 1; transform: none; }
 @keyframes splashIn { from { opacity: 0; scale: 0.94; } }
+#personalFold .name-field-card { margin: 0; padding: 0; border: none; background: none; box-shadow: none; }
+.io-row { padding: 10px 0; border-top: 1px solid var(--line); }
+.io-row b { display: block; margin-bottom: 8px; font-size: 0.9rem; }
+.io-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.io-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 2px; font-size: 0.72rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--acc); }
+.io-btn .ic { width: 20px; height: 20px; }
+.io-btn.io-del { color: var(--danger); }
+.io-pdf { width: 100%; margin-top: 10px; }
+#askModal h3 { margin-bottom: 8px; }
+#askModal .btn-ghost { width: 100%; margin-top: 12px; }
+#askModal .btn-ghost[hidden] { display: none; }
+.ask-actions { display: flex; gap: 8px; margin-top: 12px; }
+.ask-actions button { flex: 1; padding: 11px; }
+.mark-info { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0; border: 2px solid var(--acc); }
+.mark-info div { min-width: 0; }
+.mark-info b { display: block; overflow-wrap: anywhere; }
+.mark-info span { font-size: 0.85rem; color: var(--acc); font-weight: 600; }
+.mark-info button { flex-shrink: 0; padding: 8px 10px; font-size: 0.8rem; }
+#markModal h3 { margin-bottom: 10px; }
+#markText { width: 100%; padding: 12px; }
 </style>
 </head>
 <body>
@@ -1970,7 +1990,7 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
       <b>Пора сохранить бэкап</b>
       <p class="meta">Отметки, оценки и заметки хранятся только на этом устройстве.</p>
       <div>
-        <button type="button" class="btn-primary" id="backupNow">Скачать бэкап</button>
+        <button type="button" class="btn-primary" id="backupNow">Перейти к экспорту</button>
         <button type="button" class="btn-ghost" id="backupLater">Напомнить позже</button>
       </div>
     </div>
@@ -1984,7 +2004,6 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
   <section class="panel">
     <div class="filter-row">
       <select id="filter" aria-label="Подсветить предмет"></select>
-      <button type="button" id="exportIcsBtn" aria-label="Добавить расписание в календарь телефона" title="Добавить в календарь телефона"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg></button>
     </div>
     <div class="filter-chip-bar" id="filterChipBar" hidden></div>
     <div class="note" id="summary" aria-live="polite"></div>
@@ -2045,22 +2064,25 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
 
   <!-- 5: Профиль -->
   <section class="panel" id="profile">
-    <div class="name-field-card">
-      <label for="userNameInput">Ваше имя</label>
+    <details class="profile-fold" id="personalFold">
+      <summary class="profile-fold-sum"><span>Персональные данные</span></summary>
+      <div class="profile-fold-body"><div class="name-field-card">
+      <label for="userNameInput">Твоё имя</label>
       <input type="text" id="userNameInput" placeholder="Например: Георгий" maxlength="40" autocomplete="name">
       <span class="gender-label">Группа</span>
       <div class="gender-row" role="group" aria-label="Группа"><button type="button" class="gender-btn" data-group="119" aria-pressed="false">119</button><button type="button" class="gender-btn" data-group="120" aria-pressed="false">120</button></div>
       <span class="gender-label">Пол</span>
       <div class="gender-row" role="group" aria-label="Пол"><button type="button" class="gender-btn" data-gender="m" aria-pressed="false"><svg class="face" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="21" r="9"/><path d="M15 19c0-7 4-10 9-10s10 3 9 10c-4 0-9-1-12-5-1 3-3 5-6 5zM9 43c1-8 7-11 15-11s14 3 15 11M20 32.500l4 4 4-4"/></svg><span>Мужской</span></button><button type="button" class="gender-btn" data-gender="f" aria-pressed="false"><svg class="face" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="21" r="9"/><path d="M15 19c5 0 10-2 12-6 1 3 3 5 6 6M14 31c-2-3-2-7-2-12C12 11 17 7 24 7s12 4 12 12c0 5 0 9-2 12M9 43c1-8 7-11 15-11s14 3 15 11"/></svg><span>Женский</span></button></div>
-    </div>
+    </div></div>
+    </details>
     <div class="stat-head"><h2>Общая статистика</h2><button type="button" id="ringBtn" aria-label="Показать кольцевую инфографику" title="Инфографика"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-width="4" stroke-dasharray="33 5 8 4"/></svg></button></div>
-    <p class="meta" id="profileStatHint" style="margin:-4px 0 10px">Нажмите на плашку, чтобы открыть детали</p>
+    <p class="meta" id="profileStatHint" style="margin:-4px 0 10px">Нажми на плашку, чтобы открыть детали</p>
     <div id="profileSummary"></div>
     <div id="profileStatDetail" hidden></div>
     
     <details class="profile-fold" id="dataFold">
       <summary class="profile-fold-sum">
-        <span>Данные и бэкап</span>
+        <span>Экспорт / Импорт данных</span>
         <span class="meta" id="dataFoldMeta">локальное хранение</span>
       </summary>
       <div class="profile-fold-body" id="profileData"></div>
@@ -2210,6 +2232,22 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
 <input type="file" id="backupFileInput" accept=".json,application/json" style="display:none">
 <nav id="tabs" aria-label="Основная навигация"></nav>
 <div id="toastHost"></div>
+<div class="modal-backdrop" id="markModal" role="dialog" aria-modal="true" aria-label="Комментарий к дате">
+  <div class="modal">
+    <h3>Комментарий к дате</h3>
+    <input type="text" id="markText" maxlength="120" placeholder="Например: коллоквиум по анатомии">
+    <div class="ask-actions"><button type="button" id="markCancel">Отмена</button><button type="button" class="btn-primary" id="markSave">Сохранить</button></div>
+  </div>
+</div>
+<input type="file" id="subjectsFile" accept=".json,application/json" hidden>
+<div class="modal-backdrop" id="askModal" role="alertdialog" aria-modal="true" aria-labelledby="askTitle">
+  <div class="modal">
+    <h3 id="askTitle"></h3>
+    <p id="askText" class="meta"></p>
+    <button type="button" class="btn-ghost" id="askExtra" hidden></button>
+    <div class="ask-actions"><button type="button" id="askCancel">Отмена</button><button type="button" class="btn-primary" id="askOk"></button></div>
+  </div>
+</div>
 <div id="muSuggest" role="status" hidden>
   <p id="muSuggestText"></p>
   <div><button type="button" class="btn-primary" id="muSuggestOk">Назначить</button><button type="button" id="muSuggestNo">Не сейчас</button></div>
@@ -2296,17 +2334,17 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
       <button type="button" class="ob-skip" id="obSkip">Пропустить</button>
     </div>
     <div class="ob-step" data-step="0">
-      <h2 class="ob-title">Ваш семестр под рукой</h2>
+      <h2 class="ob-title">Твой семестр под рукой</h2>
       <p class="ob-text">Расписание, посещаемость, оценки и отработки в одном месте.</p>
-      <label class="ob-label" for="obName">Как к вам обращаться? Можно не заполнять</label>
+      <label class="ob-label" for="obName">Как к тебе обращаться? Можно не заполнять</label>
       <input type="text" id="obName" placeholder="Например: Георгий" maxlength="40" autocomplete="given-name">
-      <span class="ob-label">Ваша группа</span>
+      <span class="ob-label">Твоя группа</span>
       <div class="gender-row" role="group" aria-label="Группа"><button type="button" class="gender-btn" data-group="119" aria-pressed="false">119</button><button type="button" class="gender-btn" data-group="120" aria-pressed="false">120</button></div>
-      <span class="ob-label">Ваш пол</span>
+      <span class="ob-label">Твой пол</span>
       <div class="gender-row" role="group" aria-label="Пол"><button type="button" class="gender-btn" data-gender="m" aria-pressed="false"><svg class="face" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="21" r="9"/><path d="M15 19c0-7 4-10 9-10s10 3 9 10c-4 0-9-1-12-5-1 3-3 5-6 5zM9 43c1-8 7-11 15-11s14 3 15 11M20 32.500l4 4 4-4"/></svg><span>Мужской</span></button><button type="button" class="gender-btn" data-gender="f" aria-pressed="false"><svg class="face" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="21" r="9"/><path d="M15 19c5 0 10-2 12-6 1 3 3 5 6 6M14 31c-2-3-2-7-2-12C12 11 17 7 24 7s12 4 12 12c0 5 0 9-2 12M9 43c1-8 7-11 15-11s14 3 15 11"/></svg><span>Женский</span></button></div>
     </div>
     <div class="ob-step" data-step="1">
-      <h2 class="ob-title">Выберите тему</h2>
+      <h2 class="ob-title">Выбери тему</h2>
       <p class="ob-text">Она сразу применится. Сменить можно в меню «Ещё».</p>
       <div class="ob-themes"><button type="button" class="ob-theme" data-ob-theme="dark"><span class="ob-preview" style="--p-bg:#1e1e20;--p-acc:#7fd1b0" aria-hidden="true"><i></i><i></i><i></i></span><span>Зелёная</span></button><button type="button" class="ob-theme" data-ob-theme="light"><span class="ob-preview" style="--p-bg:#f4f7f6;--p-acc:#0b5c57" aria-hidden="true"><i></i><i></i><i></i></span><span>Светлая</span></button><button type="button" class="ob-theme" data-ob-theme="lavender"><span class="ob-preview" style="--p-bg:#1e1e20;--p-acc:#9a9afc" aria-hidden="true"><i></i><i></i><i></i></span><span>Фиолетовая</span></button><button type="button" class="ob-theme" data-ob-theme="pink"><span class="ob-preview" style="--p-bg:#1e1e20;--p-acc:#f1b2b8" aria-hidden="true"><i></i><i></i><i></i></span><span>Розовая</span></button></div>
     </div>
@@ -2335,7 +2373,7 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
 </div>
 
 <div id="holdHint" role="status" hidden>
-  <p><b>Удерживайте «Ещё»</b>, чтобы быстро добавить заметку или оценку.</p>
+  <p><b>Удерживай «Ещё»</b>, чтобы быстро добавить заметку или оценку.</p>
   <button type="button" class="btn-primary" id="holdHintOk">Понятно</button>
 </div>
 
@@ -2675,7 +2713,7 @@ async function shareNotes(list) {
   }
   try {
     await navigator.clipboard.writeText(text);
-    showToast('Скопировано. Вставьте в «Заметки»');
+    showToast('Скопировано. Вставь в «Заметки»');
   } catch {
     showToast('Не получилось отправить заметку');
   }
@@ -2757,7 +2795,9 @@ function gradeChipClass(val) {
 const MAKEUPS_KEY = 'tt119120_makeups_v1';
 let makeups = [];
 try { makeups = JSON.parse(localStorage.getItem(MAKEUPS_KEY) || '[]') || []; } catch { makeups = []; }
+// Любое изменение отработок сразу перерисовывает все экраны с их значками
 function saveMakeups() {
+  queueMicrotask(() => { renderCalendar(); renderDetail(); renderMakeups(); renderNext(); renderProfile(); if (currentPanel === 2) renderSubjects(); });
   try { localStorage.setItem(MAKEUPS_KEY, JSON.stringify(makeups)); } catch {}
 }
 function addMakeup(subject, dateIso, comment, absentKey) {
@@ -2869,7 +2909,29 @@ const N = {
 };
 
 // ---------- Вычисление занятий ----------
+// ---------- Правки расписания из файла ----------
+const PATCH_KEY = 'tt119120_patches_v1';
+let patches = null;
+try { patches = JSON.parse(localStorage.getItem(PATCH_KEY)); } catch {}
+const userGroup = () => { try { return localStorage.getItem('tt119120_group') || ''; } catch { return ''; } };
+const patchesFit = () => !!patches && (patches.group === 'all' || patches.group === userGroup());
+const isoOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function applyChange(list, iso, ch) {
+  const without = () => list.filter(c => !(c.time === ch.time && c.type !== 'window'));
+  const put = (items, time) => [...items.filter(c => !(c.time === time && c.type === 'window')), { time, name: ch.subject, type: ch.kind }]
+    .sort((a, b) => a.time.localeCompare(b.time));
+  if (ch.date === iso && (ch.action === 'cancel' || ch.action === 'move')) list = without();
+  if (ch.date === iso && ch.action === 'replace') list = put(without(), ch.time);
+  if (ch.date === iso && ch.action === 'add') list = put(list, ch.time);
+  if (ch.action === 'move' && ch.toDate === iso) list = put(list, ch.toTime);
+  return list;
+}
 function getClassesForDate(d) {
+  const iso = isoOf(d);
+  return (patchesFit() ? patches.changes : []).reduce((list, ch) => applyChange(list, iso, ch), baseClasses(d));
+}
+
+function baseClasses(d) {
   const day = dayOfWeek(d);
   if (day < 0 || !isBetween(d, START, END) || dateInList(d, holidays)) return [];
   const res = [];
@@ -3106,8 +3168,10 @@ const GROUP_KEY = 'tt119120_group';
 let group = '';
 try { group = localStorage.getItem(GROUP_KEY) || ''; } catch {}
 function setGroup(value) {
+  const changed = value !== group;
   group = value;
   try { localStorage.setItem(GROUP_KEY, value); } catch {}
+  if (changed) setTimeout(() => applyRemote(readJson('tt119120_remote_schedule', { changes: [] })));
   document.querySelectorAll('[data-group]').forEach(b => {
     b.classList.toggle('active', b.dataset.group === group);
     b.setAttribute('aria-pressed', b.dataset.group === group);
@@ -3157,7 +3221,7 @@ function openRing() {
     `<div class="ring-wrap"><svg viewBox="0 0 42 42" aria-hidden="true"><circle class="ring-track" cx="21" cy="21" r="15.915"/>${arcs}</svg>` +
     `<div class="ring-center"><b>${total}</b><span>${pluralRu(total, 'отметка', 'отметки', 'отметок')}</span></div></div>` +
     `<ul class="ring-legend">` + data.map((d, i) => `<li><i style="background:${d[2]}"></i><span>${d[0]}</span><b>${pct[i]}%</b></li>`).join('') + `</ul>` +
-    (total ? '' : '<p class="meta" style="text-align:center">Отметьте первую пару, и кольцо заполнится.</p>');
+    (total ? '' : '<p class="meta" style="text-align:center">Отметь первую пару, и кольцо заполнится.</p>');
   $('ringModal').classList.add('open');
 }
 $('ringBtn').onclick = openRing;
@@ -3244,8 +3308,7 @@ function renderSubjects() {
       names.map(n => `<div class="sb-wrap"><button type="button" class="card sb-item" data-sb="${escHtml(n)}">` +
         `<span class="sb-title">${escHtml(n)}</span>${barsHtml(n)}` +
         `<span class="sb-foot"><span>Ср. балл: <b>${getSubjectAvg(n) || '—'}</b></span><span>${escHtml(examText(n))}</span></span></button>${favButtonHtml(n)}</div>`).join('') +
-      '<button type="button" class="btn-backup sb-wide" id="sbImport">Загрузить сведения о предметах</button>' +
-      '<input type="file" id="sbFile" accept=".json,application/json" hidden>';
+      '';
     return;
   }
   const name = subjOpen, info = subjectsInfo[name] || {}, st = getAllAttStats(name), next = nextOfSubject(name);
@@ -3285,7 +3348,6 @@ $('subjects').addEventListener('click', e => {
   const card = e.target.closest('[data-sb]');
   if (card) { openSubject(card.dataset.sb); return; }
   if (e.target.closest('#sbBack')) { subjOpen = null; renderSubjects(); scrollTo(0, 0); return; }
-  if (e.target.closest('#sbImport')) { $('sbFile').click(); return; }
   const act = e.target.closest('[data-act]');
   if (!act) return;
   const name = subjOpen;
@@ -3315,25 +3377,6 @@ $('subjects').addEventListener('click', e => {
     renderDetail();
   }
 });
-$('subjects').addEventListener('change', e => {
-  if (e.target.id === 'sbFile') {
-    const file = e.target.files[0];
-    if (!file) return;
-    file.text().then(text => {
-      let clean = null;
-      try { clean = cleanSubjects(JSON.parse(text)); } catch {}
-      if (!clean || !Object.keys(clean).length) { showToast('Это не файл со сведениями о предметах'); return; }
-      writeJson(SUBJ_KEY, { ...readJson(SUBJ_KEY, {}), ...clean });
-      subjectsInfo = { ...subjectsInfo, ...clean };
-      renderSubjects();
-      renderNext();
-      renderExamReminder();
-      showToast(`Обновлено предметов: ${Object.keys(clean).length}`);
-    });
-    return;
-  }
-});
-
 // Нажатие на название пары открывает предмет
 document.addEventListener('click', e => {
   const b = e.target.closest('.item[data-ak] > b, #nextClass > b');
@@ -3370,6 +3413,145 @@ function suggestMakeup(key) {
   }
 }
 $('muSuggestNo').onclick = () => { $('muSuggest').hidden = true; };
+
+// ---------- Экспорт / Импорт данных ----------
+function ask(title, text, okText, onOk, extraText, onExtra) {
+  $('askTitle').textContent = title;
+  $('askText').textContent = text;
+  $('askOk').textContent = okText;
+  $('askExtra').hidden = !extraText;
+  $('askExtra').textContent = extraText || '';
+  $('askExtra').onclick = onExtra || null;
+  $('askOk').onclick = () => { $('askModal').classList.remove('open'); onOk(); };
+  $('askModal').classList.add('open');
+}
+$('askCancel').onclick = () => $('askModal').classList.remove('open');
+
+// Отметки переезжают вместе с перенесённой парой (и обратно при удалении правок)
+function moveMarks(changes, back) {
+  const moves = changes.filter(c => c.action === 'move');
+  (back ? moves.reverse() : moves).forEach(c => {
+    let from = `${c.date}|${c.time}|${c.subject}|${c.kind}`, to = `${c.toDate}|${c.toTime}|${c.subject}|${c.kind}`;
+    if (back) [from, to] = [to, from];
+    if (attendance[from]) { attendance[to] = attendance[from]; delete attendance[from]; }
+    makeups.forEach(m => { if (m.absentKey === from) m.absentKey = to; });
+  });
+  saveAttendance();
+  saveMakeups();
+}
+function refreshSchedule() {
+  rebuildSessions();
+  renderGreeting(); renderNext(); renderCalendar(); renderDetail(); renderMakeups(); renderProfile(); renderSubjects();
+}
+function setPatches(next) {
+  if (patchesFit()) moveMarks(patches.changes, true);
+  patches = next;
+  try {
+    if (next) localStorage.setItem(PATCH_KEY, JSON.stringify(next));
+    else localStorage.removeItem(PATCH_KEY);
+  } catch { showToast('Не удалось сохранить правки расписания'); }
+  if (patchesFit()) moveMarks(patches.changes, false);
+  refreshSchedule();
+}
+
+// ---------- Расписание из репозитория (schedule.json) ----------
+const REMOTE_KEY = 'tt119120_remote_schedule';
+function buildPatches(data) {
+  const time = v => String(v || '').replace('-', '–');
+  const isDate = v => /^2027-\d{2}-\d{2}$/.test(v) && isoOf(parseIsoDate(v)) === v && parseIsoDate(v).getDay() !== 0;
+  const isTime = v => /^([01]\d|2[0-3]):[0-5]\d–([01]\d|2[0-3]):[0-5]\d$/.test(v);
+  const done = [], errors = [];
+  const dayList = date => done.reduce((l, c) => applyChange(l, date, c), baseClasses(parseIsoDate(date)));
+  (data && Array.isArray(data.changes) ? data.changes : []).forEach((raw, i) => {
+    const bad = why => errors.push(`правка №${i + 1}: ${why}`);
+    if (!raw || (raw.group && !['all', userGroup()].includes(String(raw.group)))) return;
+    const ch = { action: raw.action, date: raw.date, time: time(raw.time) };
+    if (!['cancel', 'replace', 'move', 'add'].includes(ch.action)) return bad('неизвестное действие');
+    if (!isDate(ch.date) || !isTime(ch.time)) return bad('дата или время (воскресенье не подходит)');
+    const there = dayList(ch.date).find(c => c.time === ch.time && c.type !== 'window');
+    if (ch.action !== 'add' && !there) return bad('в это время нет пары');
+    if (ch.action === 'add' && there) return bad('время занято');
+    if (ch.action === 'add' || ch.action === 'replace') {
+      if (!Object.values(N).includes(raw.subject) || !['prac', 'lect'].includes(raw.kind)) return bad('предмет или тип занятия');
+      ch.subject = raw.subject; ch.kind = raw.kind;
+    }
+    if (ch.action === 'move') {
+      ch.toDate = raw.toDate || ch.date; ch.toTime = time(raw.toTime) || ch.time;
+      if (!isDate(ch.toDate) || !isTime(ch.toTime)) return bad('новая дата или время (воскресенье не подходит)');
+      if (dayList(ch.toDate).some(c => c.time === ch.toTime && c.type !== 'window')) return bad('новое время занято');
+      ch.subject = there.name; ch.kind = there.type;
+    }
+    done.push(ch);
+  });
+  return { patches: done.length ? { group: 'all', changes: done } : null, errors };
+}
+let shownErrors = '';
+function applyRemote(data, notify) {
+  const built = buildPatches(data);
+  if (JSON.stringify(built.patches) !== JSON.stringify(patches)) {
+    setPatches(built.patches);
+    if (notify) showToast('Расписание обновлено');
+  }
+  const errors = built.errors.join('; ');
+  if (errors && errors !== shownErrors) showToast(`Ошибка в schedule.json, ${built.errors[0]}`);
+  shownErrors = errors;
+}
+async function syncSchedule() {
+  if (!location.protocol.startsWith('http')) return;
+  try {
+    const res = await fetch('schedule.json', { cache: 'no-store' });
+    if (res.status === 404) { writeJson(REMOTE_KEY, { changes: [] }); applyRemote({ changes: [] }, true); return; }
+    if (!res.ok) return;
+    const data = await res.json();
+    writeJson(REMOTE_KEY, data);
+    applyRemote(data, true);
+  } catch {}
+}
+setTimeout(syncSchedule, 500);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncSchedule(); });
+
+function readFile(input, onData) {
+  input.onchange = () => {
+    const file = input.files[0];
+    if (!file) return;
+    file.text().then(text => {
+      let data;
+      try { data = JSON.parse(fixSubjectName(text)); } catch { alert('Не удалось прочитать JSON-файл.'); return; }
+      try { onData(data); } catch (err) { alert(err.message); }
+    });
+  };
+  input.value = '';
+  input.click();
+}
+function clearKeys(keys) {
+  try { keys.forEach(k => localStorage.removeItem(k)); } catch {}
+  location.reload();
+}
+
+const IO_ACTIONS = {
+  'me-export': () => exportBackupJson(),
+  'me-import': () => { $('backupFileInput').value = ''; $('backupFileInput').click(); },
+  'me-delete': () => ask('Удалить личные данные?', 'Пропадут отметки посещаемости, оценки, заметки, отработки, отмеченные даты, избранное, имя, пол и группа. Тема и код доступа останутся.', 'Удалить',
+    () => clearKeys(['attendance_v1', 'notes_v1', 'grades_v1', 'makeups_v1', 'marks_v1', 'favs', 'gender', 'group', 'username', 'backup_due'].map(k => 'tt119120_' + k)),
+    'Сначала сохранить', () => exportBackupJson()),
+  'cal-export': () => exportCalendarIcs(),
+  'sb-import': () => readFile($('subjectsFile'), data => {
+    const clean = cleanSubjects(data);
+    if (!clean || !Object.keys(clean).length) throw new Error('Это не файл со сведениями о предметах.');
+    writeJson(SUBJ_KEY, { ...readJson(SUBJ_KEY, {}), ...clean });
+    subjectsInfo = { ...subjectsInfo, ...clean };
+    renderSubjects(); renderExamReminder(); renderProfile();
+    showToast(`Обновлено предметов: ${Object.keys(clean).length}`);
+  }),
+  'sb-delete': () => {
+    if (!Object.keys(readJson(SUBJ_KEY, {})).length) { showToast('Сведения о предметах не загружены'); return; }
+    ask('Удалить сведения о предметах?', 'Пропадут загруженные преподаватели, контакты, часы отработок и даты экзаменов.', 'Удалить', () => clearKeys([SUBJ_KEY]));
+  }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-io]');
+  if (b) IO_ACTIONS[b.dataset.io]();
+});
 
 // ---------- Сегодня ----------
 const span = ms => {
@@ -3492,7 +3674,7 @@ function renderCalendar() {
 
 function renderDetail() {
   const d = selected, list = getClassesForDate(d), inside = isBetween(d, START, END);
-  $('detail').innerHTML = `<h2>${longDate(d)}</h2>` +
+  $('detail').innerHTML = markHtml(d) + `<h2>${longDate(d)}</h2>` +
     (list.length ? rows(list, d, subject) : `<div class="card meta">${!inside ? 'Дата вне семестра.' : dateInList(d, holidays) ? 'Праздничный день, занятий нет.' : 'Занятий нет.'}</div>`);
 }
 
@@ -3546,7 +3728,6 @@ function renderCalNotes() {
 }
 
 $('filter').innerHTML = '<option value="">Все предметы</option>' + Object.values(N).map(n => `<option value="${escHtml(n)}">${escHtml(n)}</option>`).join('');
-$('exportIcsBtn').onclick = exportCalendarIcs;
 $('filter').onchange = e => {
   subject = e.target.value;
   updateFilterChip();
@@ -3608,10 +3789,47 @@ $('quickMarkBtn').onclick = () => {
   const key = toKey(quickDayDate);
   if (markedDays[key]) delete markedDays[key]; else markedDays[key] = true;
   saveMarkedDays();
+  const date = quickDayDate;
   closeQuickDay();
+  selected = date;
   renderCalendar();
+  renderDetail();
+  renderMakeups();
+  if (markedDays[key]) openMarkModal(key);
+};
+function markTimer(key) {
+  const left = moment(parseIsoDate(key), '00:00') - Date.now();
+  if (left <= 0) return toKey(msk()) === key ? 'Это сегодня' : 'Дата уже прошла';
+  const min = Math.floor(left / 60000), d = Math.floor(min / 1440), h = Math.floor(min % 1440 / 60);
+  return `Осталось ${d} ${pluralRu(d, 'день', 'дня', 'дней')} ${h} ч ${min % 60} мин`;
+}
+function markHtml(date) {
+  const key = toKey(date), mark = markedDays[key];
+  if (!mark) return '';
+  return `<div class="card mark-info"><div><b>${escHtml(typeof mark === 'string' ? mark : 'Отмеченная дата')}</b>` +
+    `<span data-mark-timer="${key}">${markTimer(key)}</span></div>` +
+    `<button type="button" data-mark-edit="${key}">${typeof mark === 'string' ? 'Изменить' : 'Комментарий'}</button></div>`;
+}
+let markKey = '';
+function openMarkModal(key) {
+  markKey = key;
+  $('markText').value = typeof markedDays[key] === 'string' ? markedDays[key] : '';
+  $('markModal').classList.add('open');
+}
+$('markCancel').onclick = () => $('markModal').classList.remove('open');
+$('markSave').onclick = () => {
+  markedDays[markKey] = $('markText').value.trim() || true;
+  saveMarkedDays();
+  $('markModal').classList.remove('open');
+  renderDetail();
   renderMakeups();
 };
+$('markText').onkeydown = e => { if (e.key === 'Enter') $('markSave').click(); };
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-mark-edit]');
+  if (b) openMarkModal(b.dataset.markEdit);
+});
+setInterval(() => document.querySelectorAll('[data-mark-timer]').forEach(el => { el.textContent = markTimer(el.dataset.markTimer); }), 10000);
 $('quickNoteBtn').onclick = () => {
   const d = quickDayDate;
   closeQuickDay();
@@ -3651,12 +3869,18 @@ const SUB = [
 
 // ---------- Прогресс по предмету ----------
 const sessions = {};
-for (let d = new Date(START); d <= END; d.setDate(d.getDate() + 1))
-  for (const c of getClassesForDate(d)) {
-    if (c.type === 'window') continue;
-    const k = c.name + '|' + c.type, end = moment(d, c.time.split('–')[1]);
-    (sessions[k] = sessions[k] || new Map()).set(toKey(d), end);
-  }
+function rebuildSessions() {
+  Object.keys(sessions).forEach(k => delete sessions[k]);
+  // с запасом: пару могли перенести за пределы семестра
+  const last = new Date(2027, 6, 31);
+  for (let d = new Date(START); d <= last; d.setDate(d.getDate() + 1))
+    for (const c of getClassesForDate(d)) {
+      if (c.type === 'window') continue;
+      const k = c.name + '|' + c.type, end = moment(d, c.time.split('–')[1]);
+      (sessions[k] = sessions[k] || new Map()).set(toKey(d) + c.time, end);
+    }
+}
+rebuildSessions();
 
 function progress(name, type) {
   const all = sessions[name + '|' + type];
@@ -3767,7 +3991,7 @@ function renderMakeups() {
   const dayList = makeups.filter(mu => mu.date === key);
   const dayClasses = getClassesForDate(selected);
   const dayNotes = notes.filter(n => n.date === key);
-  $('muDetail').innerHTML = `<h2>${longDate(selected)}</h2>` +
+  $('muDetail').innerHTML = markHtml(selected) + `<h2>${longDate(selected)}</h2>` +
     (dayList.length ? '<div class="makeup-list" style="margin-bottom:10px">' + dayList.map(makeupCardHtml).join('') + '</div>' : '') +
     (dayClasses.length ? rows(dayClasses, selected) : `<div class="card meta">${!isBetween(selected, START, END) ? 'Дата вне семестра.' : dateInList(selected, holidays) ? 'Праздничный день, занятий нет.' : 'Занятий нет.'}</div>`) +
     (dayNotes.length ? renderNoteCardsHtml(dayNotes) : '');
@@ -3880,7 +4104,7 @@ function renderProfileStatDetail() {
   if (!profileStatView) {
     el.hidden = true;
     el.innerHTML = '';
-    if (hint) hint.textContent = 'Нажмите на плашку, чтобы открыть детали';
+    if (hint) hint.textContent = 'Нажми на плашку, чтобы открыть детали';
     return;
   }
   el.hidden = false;
@@ -3891,8 +4115,8 @@ function renderProfileStatDetail() {
     const items = listAttendanceByStatus(status);
     const title = status === 'present' ? 'Все посещения' : 'Все пропуски';
     const subHint = status === 'absent'
-      ? 'Нажмите на пропуск, чтобы открыть день в календаре, или «Отработать», чтобы назначить отработку.'
-      : 'Нажмите на занятие, чтобы открыть этот день в календаре.';
+      ? 'Нажми на пропуск, чтобы открыть день в календаре, или «Отработать», чтобы назначить отработку.'
+      : 'Нажми на занятие, чтобы открыть этот день в календаре.';
     html += `<div class="card" style="margin-top:10px"><h2 style="margin-top:0">${title}</h2>`;
     html += `<p class="meta" style="margin:-4px 0 10px">${subHint}</p>`;
     if (!items.length) {
@@ -4021,56 +4245,10 @@ function renderProfile() {
   const dataEl = $('profileData');
   if (dataEl) {
     dataEl.innerHTML =
-      `<p class="data-hint">Все отметки, заметки и оценки хранятся только на этом устройстве. Сделайте бэкап, чтобы не потерять данные.</p>` +
-      `<div class="data-section">` +
-      `<div class="data-row">` +
-      `<button type="button" class="btn-export" id="exportPdfBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/></svg> Экспорт в PDF</button>` +
-      `<button type="button" class="btn-backup" id="exportJsonBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Скачать JSON</button>` +
-      `</div>` +
-      `<div class="data-row">` +
-      `<button type="button" class="btn-backup" id="importJsonBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg> Загрузить JSON</button>` +
-      `</div>` +
-      `<div class="data-danger-zone">` +
-      `<button type="button" class="btn-ghost" id="resetAttProfile">Сбросить все отметки посещаемости</button>` +
-      `</div>` +
-      `</div>`;
-
-    const ep = $('exportPdfBtn');
-    if (ep) ep.onclick = () => downloadOfflinePdf();
-
-    const ej = $('exportJsonBtn');
-    if (ej) ej.onclick = exportBackupJson;
-
-    const ij = $('importJsonBtn');
-    if (ij) ij.onclick = () => {
-      const inp = $('backupFileInput');
-      if (inp) { inp.value = ''; inp.click(); }
-    };
-
-    const rb = $('resetAttProfile');
-    if (rb) rb.onclick = () => {
-      if (!Object.keys(attendance).length) return;
-      if (!confirm('Удалить все локальные отметки посещаемости и отработок?')) return;
-      const snapshot = { ...attendance };
-      attendance = {};
-      saveAttendance();
-      renderNext();
-      renderCalendar();
-      renderDetail();
-      renderProfile();
-      renderSubjects();
-      showToast('Отметки сброшены', {
-        onUndo: () => {
-          attendance = snapshot;
-          saveAttendance();
-          renderNext();
-          renderCalendar();
-          renderDetail();
-          renderProfile();
-          renderSubjects();
-        }
-      });
-    };
+      `<p class="data-hint">Всё хранится только на этом устройстве.</p>` +
+      `<div class="io-row"><b>Личные данные</b><div class="io-btns"><button type="button" class="io-btn" data-io="me-export" aria-label="Экспорт: Личные данные"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg><span>Экспорт</span></button><button type="button" class="io-btn" data-io="me-import" aria-label="Импорт: Личные данные"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Импорт</span></button><button type="button" class="io-btn io-del" data-io="me-delete" aria-label="Удалить: Личные данные"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Удалить</span></button></div></div><div class="io-row"><b>Календарь</b><div class="io-btns"><button type="button" class="io-btn" data-io="cal-export" aria-label="Экспорт: Календарь"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg><span>Экспорт</span></button><span></span><span></span></div></div><div class="io-row"><b>Предметы</b><div class="io-btns"><span></span><button type="button" class="io-btn" data-io="sb-import" aria-label="Импорт: Предметы"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Импорт</span></button><button type="button" class="io-btn io-del" data-io="sb-delete" aria-label="Удалить: Предметы"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Удалить</span></button></div></div>` +
+      `<button type="button" class="btn-export io-pdf" id="exportPdfBtn">Создать PDF со статистикой</button>`;
+    $('exportPdfBtn').onclick = () => downloadOfflinePdf();
   }
 
   const subFilter = $('profileNoteSubject') ? $('profileNoteSubject').value : '';
@@ -4382,7 +4560,11 @@ function checkBackupReminder() {
   if (!due) { postponeBackup(14); return; }
   $('backupReminder').hidden = Date.now() < due;
 }
-$('backupNow').onclick = () => exportBackupJson();
+$('backupNow').onclick = () => {
+  openPanel(5);
+  $('dataFold').open = true;
+  $('dataFold').scrollIntoView({ block: 'center' });
+};
 $('backupLater').onclick = () => postponeBackup(3);
 
 function exportBackupJson() {
@@ -4464,7 +4646,7 @@ $('backupFileInput').onchange = e => {
         saveMakeups();
       }
       if (data.markedDays && typeof data.markedDays === 'object') {
-        markedDays = Object.fromEntries(Object.keys(data.markedDays).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).map(k => [k, true]));
+        markedDays = Object.fromEntries(Object.entries(data.markedDays).filter(([k]) => /^\d{4}-\d{2}-\d{2}$/.test(k)).map(([k, v]) => [k, typeof v === 'string' ? v.slice(0, 120) : true]));
         saveMarkedDays();
       }
       if (data.gender === 'm' || data.gender === 'f') setGender(data.gender);
@@ -4666,37 +4848,37 @@ const SECTION_OB = {
   0: {
     key: 'today',
     title: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Сегодня',
-    body: '<ul class="ob-list"><li><span><b>Ближайшая пара</b>Время до неё в верхней плашке</span></li><li><span><b>Был или пропуск</b>После пропуска предложим день отработки</span></li><li><span><b>Удерживайте пару</b>Оценка или заметка</span></li><li><span><b>Нажмите на название</b>Откроется страница предмета</span></li></ul>'
+    body: '<ul class="ob-list"><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Ближайшая пара</b>Время до неё в верхней плашке</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span><b>Был или пропуск</b>После пропуска предложим день отработки</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/></svg></span><span><b>Удерживай пару</b>Оценка или заметка</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg></span><span><b>Нажми на название</b>Откроется страница предмета</span></li></ul>'
   },
   1: {
     key: 'calendar',
     title: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Календарь',
-    body: '<ul class="ob-list"><li><span><b>Нажмите на дату</b>Откроются пары этого дня</span></li><li><span><b>Удерживайте дату</b>Отметить, заметка или отработка</span></li><li><span><b>Фильтр сверху</b>Подсветит дни выбранного предмета</span></li><li><span><b>Кнопка «Поделиться»</b>Расписание в календарь телефона</span></li></ul>'
+    body: '<ul class="ob-list"><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Нажми на дату</b>Откроются пары этого дня</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/></svg></span><span><b>Удерживай дату</b>Отметить, заметка или отработка</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></span><span><b>Фильтр сверху</b>Подсветит дни выбранного предмета</span></li></ul>'
   },
   2: {
     key: 'subjects',
     title: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg> Предметы',
-    body: '<ul class="ob-list"><li><span><b>Откройте предмет</b>Преподаватели, отработки, заметки</span></li><li><span><b>Нажимайте на блоки</b>Пара, балл, пропуски и отработки открывают подробности</span></li></ul>'
+    body: '<ul class="ob-list"><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg></span><span><b>Открой предмет</b>Преподаватели, отработки, заметки</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/></svg></span><span><b>Нажимай на блоки</b>Пара, балл, пропуски и отработки открывают подробности</span></li></ul>'
   },
   3: {
     key: 'diary',
     title: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 18h14M9 8h5"/></svg> Дневник',
-    body: '<ul class="ob-list"><li><span><b>Звёздочка</b>Поднимет предмет в начало списка</span></li><li><span><b>Плюс справа внизу</b>Добавит оценку</span></li></ul>'
+    body: '<ul class="ob-list"><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6-5.5-3-5.5 3 1.2-6L3.2 9.4l6.1-.8z"/></svg></span><span><b>Звёздочка</b>Поднимет предмет в начало списка</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span><b>Плюс справа внизу</b>Добавит оценку</span></li></ul>'
   },
   4: {
     key: 'makeups',
     title: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg> Отработки',
-    body: '<ul class="ob-list"><li><span><b>Нажмите на дату, затем на плюс</b>Назначите отработку</span></li><li><span><b>Все отработки</b>Свёрнутый список в самом низу</span></li></ul>'
+    body: '<ul class="ob-list"><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span><b>Нажми на дату, затем на плюс</b>Назначишь отработку</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span><b>Все отработки</b>Свёрнутый список в самом низу</span></li></ul>'
   },
   6: {
     key: 'notes',
     title: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg> Заметки',
-    body: '<ul class="ob-list"><li><span><b>Плюс справа внизу</b>Новая заметка</span></li><li><span><b>Цветные кружки</b>Заметки только одного цвета</span></li></ul>'
+    body: '<ul class="ob-list"><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span><b>Плюс справа внизу</b>Новая заметка</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/></svg></span><span><b>Цветные кружки</b>Заметки только одного цвета</span></li></ul>'
   },
   5: {
     key: 'profile',
     title: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> Профиль',
-    body: '<ul class="ob-list"><li><span><b>О себе</b>Имя, группа и пол</span></li><li><span><b>Значок кольца</b>Инфографика посещаемости</span></li><li><span><b>Данные и бэкап</b>Сохранение и PDF-отчёт</span></li></ul>'
+    body: '<ul class="ob-list"><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span><b>О себе</b>Имя, группа и пол</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-width="4" stroke-dasharray="33 5 8 4"/></svg></span><span><b>Значок кольца</b>Инфографика посещаемости</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/></svg></span><span><b>Экспорт / Импорт</b>Файлы, удаление данных и PDF-отчёт</span></li></ul>'
   }
 };
 
@@ -4983,8 +5165,8 @@ $('lockForm').onsubmit = async e => {
   e.preventDefault();
   let hash;
   try { hash = await sha256($('lockInput').value.trim()); }
-  catch { $('lockError').textContent = 'Откройте приложение по адресу с https.'; return; }
-  if (hash !== ACCESS_HASH) { $('lockError').textContent = 'Неверный код. Проверьте и введите ещё раз.'; return; }
+  catch { $('lockError').textContent = 'Открой приложение по адресу с https.'; return; }
+  if (hash !== ACCESS_HASH) { $('lockError').textContent = 'Неверный код. Проверь и введи ещё раз.'; return; }
   markSeen(ACCESS_KEY);
   $('lockInput').blur();
   root.classList.remove('locked');
