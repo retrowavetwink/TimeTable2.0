@@ -593,6 +593,9 @@ select {
   font-size: 1.2rem;
 }
 
+#profileSummary .strip { grid-auto-rows: 1fr; }
+#profileSummary .chip-card { justify-content: flex-start; align-items: flex-start; text-align: left; min-height: 76px; gap: 8px; }
+#profileSummary .chip-val { line-height: 1.2; margin-top: auto; }
 .chip-card.danger .chip-val { color: var(--danger); }
 .chip-card.warn .chip-val { color: var(--warn); }
 .chip-card.ok .chip-val { color: var(--ok); }
@@ -1970,15 +1973,21 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
 .day.frozen, .period-note.frost { --period: #6fb4e8; }
 .day.newyear, .period-note.newyear { --period: #e0697c; }
 .day.session, .period-note.session { --period: #e3a857; }
-.day.frozen:not(.selected), .day.newyear:not(.selected), .day.session:not(.selected) { opacity: 1; background: color-mix(in srgb, var(--period) 14%, transparent); }
+.period-note.retake { --period: #d946c8; border: 2px solid var(--period); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+.day.retake:not(.selected) { opacity: 1; background: transparent; box-shadow: inset 0 0 0 2px #d946c8; }
+.day.retake.other-month:not(.selected) { opacity: 0.4; }
+.cal-mark.retake-key { width: 10px; height: 10px; border-radius: 3px; background: #d946c8; }
+.day.frozen:not(.selected), .day.newyear:not(.selected), .day.session:not(.selected) { opacity: 1; background: transparent; box-shadow: inset 0 0 0 2px var(--period); }
 .day.frozen { position: relative; }
 .day.frozen.other-month:not(.selected), .day.newyear.other-month:not(.selected), .day.session.other-month:not(.selected) { opacity: 0.4; }
 .period-note { margin: 10px 0; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); border-left: 3px solid var(--period, var(--line)); background: var(--surface); font-size: 0.85rem; color: var(--muted); }
 .period-note b { color: var(--text); font-weight: 600; }
 .period-note p { margin-top: 6px; }
-#newsModal .modal { max-height: 90vh; max-height: 90dvh; overflow-y: auto; }
-#newsModal .ob-ic { align-self: flex-start; }
-#newsOk { width: 100%; padding: 13px; margin-top: 16px; }
+#fbModal .modal { max-height: 90vh; max-height: 90dvh; overflow-y: auto; }
+#fbText { width: 100%; box-sizing: border-box; min-height: 140px; margin-top: 8px; padding: 12px; font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; resize: vertical; }
+.fb-btns { display: flex; gap: 8px; margin-top: 12px; }
+.fb-btns button { flex: 1; padding: 12px; }
+#fbDone p { margin: 14px 0 0; }
 </style>
 </head>
 <body>
@@ -2254,11 +2263,15 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
 <input type="file" id="backupFileInput" accept=".json,application/json" style="display:none">
 <nav id="tabs" aria-label="Основная навигация"></nav>
 <div id="toastHost"></div>
-<div class="modal-backdrop" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="newsTitle">
+<div class="modal-backdrop" id="fbModal" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
   <div class="modal">
-    <h2 class="ob-title" id="newsTitle">Что нового</h2>
-    <ul class="ob-list"><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Текущий семестр</b>Добавлены пары с 28 декабря по 16 января. С 6 февраля начнётся весенний семестр.</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg></span><span><b>Проверь каникулы</b>Новогодние: 31 декабря – 10 января. Но 4, 8 и 9 января в расписании есть занятия: уточни у старосты.</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/></svg></span><span><b>Сессия и отдых</b>Сессия 18–29 января, зимние каникулы 30 января – 5 февраля. Всё отмечено в календаре.</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg></span><span><b>Новые предметы</b>«Химия» и «Основы российской государственности».</span></li><li><span class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span><b>Уважительный пропуск</b>Нажми «Пропуск», затем отметь, что причина уважительная.</span></li></ul>
-    <button type="button" class="btn-primary" id="newsOk">Понятно</button>
+    <h2 class="ob-title" id="fbTitle">Оценить программу</h2>
+    <textarea id="fbText" maxlength="4000" aria-labelledby="fbTitle" placeholder="Напиши, что нравится или нет, что стоит добавить, где нашлась ошибка и т. д."></textarea>
+    <div class="fb-btns"><button type="button" class="btn-ghost" id="fbCancel">Отмена</button><button type="button" class="btn-primary" id="fbSave">Сохранить</button></div>
+    <div id="fbDone" hidden>
+      <p>Твой отзыв сохранён. Отправь его в наш чат в ТГ, в раздел «Расписание».</p>
+      <div class="fb-btns"><button type="button" class="btn-primary" id="fbSend">Отправить</button></div>
+    </div>
   </div>
 </div>
 <div class="modal-backdrop" id="markModal" role="dialog" aria-modal="true" aria-label="Комментарий к дате">
@@ -2309,6 +2322,7 @@ html.locked #lock { display: grid; place-items: center; position: fixed; inset: 
         <button type="button" class="ob-theme-btn" data-theme-pick="pink" aria-label="Розовая тема" title="Розовая"><i class="theme-dot" style="background:#f1b2b8"></i></button>
       </div>
     <div class="more-sheet-list">
+<button type="button" class="more-sheet-item" id="openFbBtn"><span class="msi-icon">★</span><span>Оценить программу<span class="msi-sub">отзыв, идеи, ошибки</span></span></button>
       
       
       <button type="button" class="more-sheet-item" data-more-tab="notes">
@@ -2647,27 +2661,7 @@ function pluralRu(n, one, few, many) {
   return many;
 }
 function greetingParts() {
-  const head = userName ? `${greetingWord()}, ${userName}` : greetingWord();
-  let tail = '';
-  try {
-    if (typeof msk === 'function' && typeof getClassesForDate === 'function') {
-      const today = msk();
-      const pairs = getClassesForDate(today).filter(c => c.type !== 'window').length;
-      const muN = (typeof makeups !== 'undefined' && Array.isArray(makeups))
-        ? makeups.filter(m => m.date === toKey(today) && !m.done).length
-        : 0;
-      if (pairs === 0 && muN === 0) {
-        tail = within(today, VACATION) ? 'Сейчас каникулы.' : within(today, SESSION) ? 'Идёт сессия.' : within(today, NEWYEAR) ? 'Новогодние каникулы.' : today < START ? 'Семестр начнётся 28\u00a0декабря.' : 'Сегодня выходной.';
-      } else if (pairs === 0 && muN > 0) {
-        tail = `Сегодня ${muN} ${pluralRu(muN, 'отработка', 'отработки', 'отработок')}.`;
-      } else if (muN > 0) {
-        tail = `Сегодня ${pairs} ${pluralRu(pairs, 'пара', 'пары', 'пар')} и ${muN} ${pluralRu(muN, 'отработка', 'отработки', 'отработок')}.`;
-      } else {
-        tail = `Сегодня ${pairs} ${pluralRu(pairs, 'пара', 'пары', 'пар')}.`;
-      }
-    }
-  } catch {}
-  return { head, tail };
+  return { head: userName ? `${greetingWord()}, ${userName}` : greetingWord(), tail: '' };
 }
 
 function renderGreeting() {
@@ -2949,7 +2943,7 @@ const AUTUMN = {};
 [['2026-12-28', '10:00–11:35 lang'],
  ['2026-12-29', '08:00–11:35 chemA', '12:30–14:05 hist', '14:30–16:05 lat'],
  ['2026-12-30', '08:00–11:35 anat'],
- ['2027-01-04', '10:00–11:35 lang'], ['2027-01-08', '12:30–14:05 hist'],
+ ['2027-01-08', '12:30–14:05 hist'],
  ['2027-01-09', '12:30–14:05 lang'],
  ['2027-01-11', '08:00–09:35 lat', '10:00–11:35 lang'],
  ['2027-01-12', '12:30–14:05 lang', '14:30–16:05 org'],
@@ -2961,7 +2955,24 @@ const AUTUMN = {};
 const SESSION = ['2027-01-18', '2027-01-29'], VACATION = ['2027-01-30', '2027-02-05'];
 const NEWYEAR = ['2026-12-31', '2027-01-10'];
 const within = (d, [a, b]) => { const iso = isoOf(d); return iso >= a && iso <= b; };
+const RETAKES = {
+  '2027-02-09': 'Пересдача по Уходу за Больными',
+  '2027-02-12': 'Пересдача по правовым основам',
+  '2027-02-15': 'Пересдача по ОРГ',
+  '2027-02-16': 'Пересдача по биохимии',
+  '2027-02-17': 'Пересдача по физике и математике',
+  '2027-02-18': 'Пересдача по химии',
+  '2027-02-19': 'Пересдача по доврачебной помощи',
+  '2027-02-26': 'Вторая пересдача по Уходу за Больными',
+  '2027-03-01': 'Вторая пересдача по правовым основам',
+  '2027-03-02': 'Вторая пересдача по ОРГ',
+  '2027-03-03': 'Вторая пересдача по биохимии',
+  '2027-03-04': 'Вторая пересдача по физике и математике',
+  '2027-03-05': 'Вторая пересдача по химии',
+  '2027-03-09': 'Вторая пересдача по доврачебной помощи',
+};
 function periodNote(d) {
+  if (RETAKES[isoOf(d)]) return `<div class="period-note retake"><b>${RETAKES[isoOf(d)]}</b><p>Начало в 16:15</p></div>`;
   if (within(d, VACATION)) return '<div class="period-note frost">❄ Каникулы: 30 января – 5 февраля</div>';
   if (within(d, SESSION)) return '<div class="period-note session"><b>✎ Сессия: 18–29 января</b>' +
     '<p><strong>Экзамены:</strong> учебная практика – ознакомительная практика (уход за больными терапевтического и хирургического профиля).</p>' +
@@ -3705,7 +3716,7 @@ function renderCalendar() {
     if (d.getDay() === 0) continue;
     const day = new Date(d), list = getClassesForDate(day), b = document.createElement('button'), inside = day.getMonth() === m;
     const count = list.filter(c => c.type !== 'window').length;
-    b.className = 'day' + (inside ? '' : ' other-month') + (sameDay(day, msk()) ? ' today' : '') + (sameDay(day, selected) ? ' selected' : '') + (count ? '' : ' free') + (within(day, VACATION) ? ' frozen' : within(day, SESSION) ? ' session' : within(day, NEWYEAR) ? ' newyear' : '') + (markedDays[toKey(day)] ? ' marked' : '');
+    b.className = 'day' + (inside ? '' : ' other-month') + (sameDay(day, msk()) ? ' today' : '') + (sameDay(day, selected) ? ' selected' : '') + (count ? '' : ' free') + (RETAKES[isoOf(day)] ? ' retake' : '') + (within(day, VACATION) ? ' frozen' : within(day, SESSION) ? ' session' : within(day, NEWYEAR) ? ' newyear' : '') + (markedDays[toKey(day)] ? ' marked' : '');
     b.innerHTML = `${day.getDate()}<span class="dots">${buildDayMarksHtml(day, list)}</span>`;
     b.setAttribute('aria-label', `${fmtDate(day)}, занятий: ${count}`);
     b.dataset.date = toKey(day);
@@ -4013,7 +4024,7 @@ function renderMakeups() {
     const list = getClassesForDate(day);
     const count = list.filter(c => c.type !== 'window').length;
     const b = document.createElement('button');
-    b.className = 'day' + (inside ? '' : ' other-month') + (sameDay(day, msk()) ? ' today' : '') + (sameDay(day, selected) ? ' selected' : '') + (count ? '' : ' free') + (within(day, VACATION) ? ' frozen' : within(day, SESSION) ? ' session' : within(day, NEWYEAR) ? ' newyear' : '') + (markedDays[toKey(day)] ? ' marked' : '');
+    b.className = 'day' + (inside ? '' : ' other-month') + (sameDay(day, msk()) ? ' today' : '') + (sameDay(day, selected) ? ' selected' : '') + (count ? '' : ' free') + (RETAKES[isoOf(day)] ? ' retake' : '') + (within(day, VACATION) ? ' frozen' : within(day, SESSION) ? ' session' : within(day, NEWYEAR) ? ' newyear' : '') + (markedDays[toKey(day)] ? ' marked' : '');
     b.innerHTML = `${day.getDate()}<span class="dots">${buildDayMarksHtml(day, list)}</span>`;
     b.setAttribute('aria-label', `${fmtDate(day)}, занятий: ${count}`);
     const plusHere = muPlus === toKey(day);
@@ -4303,11 +4314,10 @@ function renderProfile() {
   renderRing();
   const s = getAllAttStats();
   const pct = getAttendancePercent();
-  const exN = listAttendanceByStatus('excused').length;
-  $('profileSummary').innerHTML =
+    $('profileSummary').innerHTML =
     `<div class="strip">` +
     `<button type="button" class="chip-card stat-compact ok${profileStatView === 'present' ? ' selected' : ''}" data-stat="present" style="cursor:pointer;text-align:left;border:none;font:inherit;color:inherit"><span class="chip-chevron">›</span><div class="chip-title">Посещения</div><div class="chip-val">${s.present}</div></button>` +
-    `<button type="button" class="chip-card danger stat-compact${profileStatView === 'absent' ? ' selected' : ''}" data-stat="absent" style="cursor:pointer;text-align:left;border:none;font:inherit;color:inherit"><span class="chip-chevron">›</span><div class="chip-title">Пропуски</div><div class="chip-val">${s.absent}</div><div class="meta">уваж.: ${exN}</div></button>` +
+    `<button type="button" class="chip-card danger stat-compact${profileStatView === 'absent' ? ' selected' : ''}" data-stat="absent" style="cursor:pointer;text-align:left;border:none;font:inherit;color:inherit"><span class="chip-chevron">›</span><div class="chip-title">Пропуски</div><div class="chip-val">${s.absent}</div></button>` +
     `<button type="button" class="chip-card warn stat-compact${profileStatView === 'makeup' ? ' selected' : ''}" data-stat="makeup" style="cursor:pointer;text-align:left;border:none;font:inherit;color:inherit"><span class="chip-chevron">›</span><div class="chip-title">Отработки</div><div class="chip-val">${s.makeup + makeups.filter(m => !m.done).length}</div></button>` +
     `<button type="button" class="chip-card stat-compact${profileStatView === 'pct' ? ' selected' : ''}" data-stat="pct" style="cursor:pointer;text-align:left;border:none;font:inherit;color:inherit"><span class="chip-chevron">›</span><div class="chip-title">Посещаемость</div><div class="chip-val">${pct !== null ? pct + '%' : '—'}</div></button>` +
     `</div>`;
@@ -5135,7 +5145,7 @@ const markSeen = key => { try { localStorage.setItem(key, '1'); } catch {} };
 // Подсказка про долгое нажатие для тех, кто уже прошёл знакомство
 function showHoldHint() {
   if (seen(HINT_KEY) || !seen(OB_KEY)) return;
-  if (!seen(NEWS_KEY) || document.querySelector('.modal-backdrop.open, #onboarding.open')) return;
+  if (document.querySelector('.modal-backdrop.open, #onboarding.open')) return;
   $('holdHint').hidden = false;
   $('tabs').lastElementChild.classList.add('hinted');
 }
@@ -5162,7 +5172,7 @@ function showObStep(n) {
 function finishOnboarding() {
   const name = $('obName').value.trim();
   if (name) { saveUserName(name); $('userNameInput').value = userName; }
-  [OB_KEY, HINT_KEY, NEWS_KEY, sectionObKey('today')].forEach(markSeen);
+  [OB_KEY, HINT_KEY, sectionObKey('today')].forEach(markSeen);
   $('onboarding').classList.remove('open');
   renderGreeting();
   setTimeout(() => showSectionOnboarding(currentPanel), 400);
@@ -5215,16 +5225,30 @@ $('obSkip').onclick = () => {
 };
 $('obName').onkeydown = e => { if (e.key === 'Enter') showObStep(1); };
 
-// «Что нового»: один раз тем, кто уже пользовался приложением
-const NEWS_KEY = 'tt119120_news_2026_12';
-$('newsOk').onclick = () => {
-  markSeen(NEWS_KEY);
-  $('newsModal').classList.remove('open');
-  afterSplash();
+// Отзыв о программе
+const FB_KEY = 'tt119120_feedback';
+$('openFbBtn').onclick = () => {
+  closeMoreSheet();
+  try { $('fbText').value = localStorage.getItem(FB_KEY) || ''; } catch {}
+  $('fbDone').hidden = true;
+  $('fbModal').classList.add('open');
+};
+$('fbCancel').onclick = () => $('fbModal').classList.remove('open');
+$('fbText').oninput = () => { $('fbDone').hidden = true; };
+$('fbSave').onclick = () => {
+  const text = $('fbText').value.trim();
+  if (!text) { showToast('Сначала напиши отзыв'); return; }
+  try { localStorage.setItem(FB_KEY, text); } catch {}
+  $('fbDone').hidden = false;
+  $('fbSend').scrollIntoView({ block: 'nearest' });
+};
+$('fbSend').onclick = () => {
+  const head = `Отзыв о программе\nИмя: ${userName || 'не указано'}\nГруппа: ${userGroup() || 'не указана'}\nДата: ${new Date().toLocaleDateString('ru-RU')}\n\n`;
+  const blob = new Blob(['\ufeff' + head + $('fbText').value.trim()], { type: 'text/plain' });
+  saveFile(blob, `otzyv-${toKey(new Date())}.txt`);
 };
 function afterSplash() {
   if (!seen(OB_KEY)) openOnboarding();
-  else if (!seen(NEWS_KEY)) $('newsModal').classList.add('open');
   else {
     showSectionOnboarding(currentPanel);
     showHoldHint();
